@@ -15,23 +15,23 @@ export default function SkillsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Page header */}
         <div className="mb-12">
-          <p className="font-mono text-[#8B5CF6] text-xs uppercase tracking-widest mb-3">
+          <p className="font-mono text-[#AAB7A6] text-xs uppercase tracking-widest mb-3">
             <span aria-hidden="true">{"// "}</span>technical skills
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#F5F3FF] mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
             Technologies I Work With
           </h1>
-          <p className="text-[#A1A1AA] text-lg leading-relaxed max-w-2xl">
-            A collection of languages, frameworks, and tools I use in my academic
-            projects and personal learning. Growing steadily with every project.
+          <p className="text-[#AAB7A6] text-lg leading-relaxed max-w-2xl">
+            Languages, frameworks, databases, and engineering tools used across my
+            full-stack web, enterprise, and mobile projects.
           </p>
         </div>
 
-        {/* Note about proficiency */}
-        <div className="mb-10 p-4 bg-[#8B5CF6]/5 border border-[#8B5CF6]/20 rounded-lg">
-          <p className="font-mono text-xs text-[#A78BFA]">
+        {/* Note */}
+        <div className="mb-10 p-4 bg-[#102330] border border-[#AAB7A6]/20 rounded-lg">
+          <p className="font-mono text-xs text-[#F0EED9]">
             <span aria-hidden="true">$ </span>
-            Skills listed reflect genuine exposure and use — no invented proficiency percentages.
+            Skills listed reflect genuine hands-on implementation across projects and coursework.
           </p>
         </div>
 
@@ -41,11 +41,11 @@ export default function SkillsPage() {
             <section key={category.id} aria-labelledby={`cat-${category.id}`}>
               <h2
                 id={`cat-${category.id}`}
-                className="text-xl font-semibold text-[#F5F3FF] mb-1"
+                className="text-xl font-semibold text-[#F0EED9] mb-1"
               >
                 {category.label}
               </h2>
-              <div className="w-16 h-px bg-[#8B5CF6] mb-5" aria-hidden="true" />
+              <div className="w-16 h-px bg-[#AAB7A6]/50 mb-5" aria-hidden="true" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 {category.skills.map((skill) => (
                   <SkillCard key={skill.name} {...skill} />
@@ -58,4 +58,3 @@ export default function SkillsPage() {
     </MainLayout>
   );
 }
-

@@ -1,11 +1,11 @@
 // ─────────────────────────────────────────────────
-// Skills data – update categories and items here
+// Skills data – aligned with current resume & experience
 // ─────────────────────────────────────────────────
 
 export interface Skill {
   name: string;
   description?: string;
-  icon?: string; // emoji or short label
+  icon?: string;
 }
 
 export interface SkillCategory {
@@ -20,120 +20,155 @@ export const skillCategories: SkillCategory[] = [
     label: "Programming Languages",
     skills: [
       {
-        name: "C#",
-        description: "Primary language for academic desktop projects and OOP learning.",
-        icon: "C#",
-      },
-      {
-        name: "JavaScript",
-        description: "Used for web development, interactive UIs, and server-side scripting.",
+        name: "JavaScript (ES6+)",
+        description: "Core language for modern full-stack web applications and interactive UIs.",
         icon: "JS",
       },
       {
         name: "TypeScript",
-        description: "Typed superset of JavaScript for more reliable, maintainable code.",
+        description: "Type-safe JavaScript across React, Next.js, Node.js, and NestJS APIs.",
         icon: "TS",
+      },
+      {
+        name: "C#",
+        description: "Object-oriented development with ASP.NET Core (.NET) and desktop systems.",
+        icon: "C#",
+      },
+      {
+        name: "C++",
+        description: "Foundational algorithms, data structures, and systems programming.",
+        icon: "C++",
+      },
+      {
+        name: "SQL",
+        description: "Structured queries, stored procedures, ACID transactions, and indexing.",
+        icon: "SQL",
+      },
+      {
+        name: "HTML5 & CSS3",
+        description: "Semantic markup, responsive grid/flexbox layouts, and accessible UI styling.",
+        icon: "WEB",
       },
     ],
   },
   {
     id: "frontend",
-    label: "Frontend Development",
+    label: "Frontend Technologies",
     skills: [
       {
-        name: "HTML",
-        description: "Semantic markup for web content structure.",
-        icon: "HTML",
+        name: "Next.js (App Router)",
+        description: "Full-stack React framework for fast, SEO-friendly production web apps.",
+        icon: "NX",
       },
       {
-        name: "CSS",
-        description: "Styling and layout for web interfaces.",
-        icon: "CSS",
-      },
-      {
-        name: "React",
-        description: "Component-based library for building interactive user interfaces.",
+        name: "React.js",
+        description: "Component-driven UI engineering with hooks, state management, and performance focus.",
         icon: "Re",
       },
       {
-        name: "React Native",
-        description: "Cross-platform mobile development using React paradigms.",
+        name: "React Native (Expo)",
+        description: "Cross-platform mobile development for iOS and Android applications.",
         icon: "RN",
+      },
+      {
+        name: "Tailwind CSS",
+        description: "Utility-first styling system for clean, responsive, maintainable interfaces.",
+        icon: "TW",
       },
     ],
   },
   {
     id: "backend",
-    label: "Backend Development",
+    label: "Backend & Frameworks",
     skills: [
       {
         name: "Node.js",
-        description: "JavaScript runtime for server-side development.",
+        description: "JavaScript server runtime for scalable backend services.",
         icon: "Nd",
       },
       {
+        name: "Express.js",
+        description: "Lightweight Node.js framework for structured RESTful web APIs and middleware.",
+        icon: "Ex",
+      },
+      {
         name: "NestJS",
-        description: "Progressive Node.js framework for building scalable APIs.",
+        description: "Modular TypeScript backend architecture for enterprise-grade APIs.",
         icon: "Ne",
+      },
+      {
+        name: "ASP.NET Core (.NET)",
+        description: "High-performance C# web framework powering SportSphere and MediCore.",
+        icon: ".NET",
+      },
+      {
+        name: "RESTful APIs",
+        description: "Type-safe endpoints with request validation middleware and clean contracts.",
+        icon: "API",
       },
     ],
   },
   {
     id: "database",
-    label: "Databases",
+    label: "Databases & ORM",
     skills: [
       {
-        name: "Microsoft SQL Server",
-        description: "Relational database used in academic desktop applications.",
-        icon: "SQL",
-      },
-      {
-        name: "SQL",
-        description: "Structured query language for database management and queries.",
-        icon: "DB",
-      },
-      {
         name: "PostgreSQL",
-        description: "Open-source relational database — learning for backend projects.",
+        description: "Open-source relational database for reliable full-stack applications.",
         icon: "PG",
+      },
+      {
+        name: "Microsoft SQL Server",
+        description: "Enterprise RDBMS with stored procedures, ACID transactions, and EMR indexing.",
+        icon: "MS",
+      },
+      {
+        name: "MySQL",
+        description: "Relational database management for structured web applications.",
+        icon: "My",
+      },
+    ],
+  },
+  {
+    id: "auth",
+    label: "Auth & Integrations",
+    skills: [
+      {
+        name: "JWT (JSON Web Tokens)",
+        description: "Stateless token authentication, role-based access, and password hashing.",
+        icon: "JWT",
+      },
+      {
+        name: "Payment Gateways",
+        description: "Automated billing flows and gateway integration patterns.",
+        icon: "PAY",
       },
     ],
   },
   {
     id: "tools",
-    label: "Development Tools",
+    label: "Tools & Platforms",
     skills: [
       {
-        name: "Git",
-        description: "Version control for tracking code changes and collaboration.",
+        name: "Git & GitHub",
+        description: "Version control, branching workflows, and collaborative code hosting.",
         icon: "Git",
       },
       {
-        name: "GitHub",
-        description: "Platform for hosting and collaborating on code repositories.",
-        icon: "GH",
-      },
-      {
-        name: "Visual Studio",
-        description: "Primary IDE for C# and .NET desktop development.",
-        icon: "VS",
-      },
-      {
-        name: "Visual Studio Code",
-        description: "Lightweight editor for web and TypeScript development.",
-        icon: "VSC",
-      },
-      {
         name: "Postman",
-        description: "API testing and development tool.",
+        description: "REST API endpoint testing, request validation, and documentation.",
         icon: "PM",
       },
       {
-        name: "Expo",
-        description: "Framework and platform for React Native development.",
-        icon: "Ex",
+        name: "Vercel",
+        description: "Zero-config cloud deployment platform for Next.js and React apps.",
+        icon: "VC",
+      },
+      {
+        name: "npm & VS Code",
+        description: "Package management and primary TypeScript/Web development environment.",
+        icon: "VS",
       },
     ],
   },
 ];
-

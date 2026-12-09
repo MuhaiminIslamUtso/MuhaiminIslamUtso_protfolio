@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import MainLayout from "@/app/components/layout/MainLayout";
-import { Trophy } from "lucide-react";
+import { certifications } from "@/app/data/certifications";
+import { Award, ExternalLink, Calendar, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Achievements",
+  title: "Certifications & Achievements",
   description:
-    "Achievements and milestones of Muhaimin Islam Utso.",
+    "Verified certifications, licenses, and technical credentials of Muhaimin Islam Utso.",
 };
 
 export default function AchievementsPage() {
@@ -14,38 +15,111 @@ export default function AchievementsPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Page header */}
         <div className="mb-12">
-          <p className="font-mono text-[#8B5CF6] text-xs uppercase tracking-widest mb-3">
-            <span aria-hidden="true">{"// "}</span>achievements
+          <p className="font-mono text-[#AAB7A6] text-xs uppercase tracking-widest mb-3">
+            <span aria-hidden="true">{"// "}</span>licenses &amp; certifications
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#F5F3FF] mb-4">
-            Achievements &amp; Milestones
+          <h1 className="text-4xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
+            Certifications &amp; Milestones
           </h1>
+          <p className="text-[#AAB7A6] text-lg leading-relaxed">
+            Verified technical certifications and credentials earned throughout my
+            computer science and software engineering journey.
+          </p>
         </div>
 
-        {/* Honest empty state */}
-        <div className="flex flex-col items-center justify-center py-20 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-center mb-6">
-            <Trophy size={28} className="text-[#8B5CF6]" />
-          </div>
-
-          <h2 className="text-xl font-semibold text-[#F5F3FF] mb-3">
-            Building Towards New Milestones
+        {/* Certifications List */}
+        <section aria-labelledby="certifications-heading" className="space-y-6">
+          <h2 id="certifications-heading" className="sr-only">
+            Verified Certifications
           </h2>
-          <p className="text-[#A1A1AA] max-w-md leading-relaxed">
-            New milestones are being built. This section will be updated as new
-            achievements, certificates, competition results, and recognition
-            are earned.
-          </p>
 
-          <div className="mt-8 p-4 bg-[#171720] border border-dashed border-[#292536] rounded-lg max-w-sm w-full">
-            <p className="font-mono text-xs text-[#A1A1AA]">
-              <span className="text-[#8B5CF6]">$ </span>
-              status: actively working on it
-            </p>
-          </div>
+          {certifications.map((cert) => (
+            <article
+              key={cert.id}
+              className="relative bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 sm:p-8 hover:border-[#F0EED9]/45 transition-colors"
+            >
+              <div
+                className="absolute top-0 left-0 bottom-0 w-1 bg-[#F0EED9] rounded-l-xl"
+                aria-hidden="true"
+              />
+
+              <div className="pl-3 sm:pl-4">
+                {/* Top row: badge + date */}
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1 rounded-md bg-[#F0EED9] text-[#091722] font-semibold">
+                    <ShieldCheck size={13} />
+                    Verified Credential
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#AAB7A6]">
+                    <Calendar size={13} className="text-[#F0EED9]" />
+                    {cert.issuedDate}
+                  </span>
+                </div>
+
+                {/* Title & Issuer */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center flex-shrink-0 text-[#F0EED9]">
+                      <Award size={22} />
+                    </div>
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-[#F0EED9]">
+                        {cert.program} — {cert.title}
+                      </h3>
+                      <p className="text-sm font-medium text-[#AAB7A6] mt-1">
+                        Issued by {cert.issuer}
+                      </p>
+                    </div>
+                  </div>
+
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+                    aria-label={`View ${cert.title} credential in Google Drive (opens in new tab)`}
+                  >
+                    <ExternalLink size={14} />
+                    View Credential
+                  </a>
+                </div>
+
+                {/* Description */}
+                <p className="text-sm text-[#AAB7A6] leading-relaxed mb-5">
+                  {cert.description}
+                </p>
+
+                {/* Topics Covered */}
+                <div className="pt-4 border-t border-[#AAB7A6]/20">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#AAB7A6] mb-3">
+                    Core Areas Covered
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {cert.topics.map((topic) => (
+                      <span
+                        key={topic}
+                        className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F0EED9] bg-[#102330] border border-[#AAB7A6]/20 px-2.5 py-1 rounded-md"
+                      >
+                        <CheckCircle2 size={12} className="text-[#AAB7A6]" />
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        {/* Terminal Milestone Note */}
+        <div className="mt-10 p-4 bg-[#102330] border border-[#AAB7A6]/20 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs text-[#AAB7A6] font-mono">
+          <span>
+            <span aria-hidden="true" className="text-[#F0EED9]">$ </span>
+            credentials --verify --source=&quot;Cisco Networking Academy&quot;
+          </span>
+          <span className="text-[#F0EED9]">● {certifications.length} ACTIVE CREDENTIAL</span>
         </div>
       </div>
     </MainLayout>
   );
 }
-

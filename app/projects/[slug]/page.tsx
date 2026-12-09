@@ -41,7 +41,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
         {/* Back Link */}
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-sm text-[#A1A1AA] hover:text-[#F5F3FF] transition-colors mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] rounded"
+          className="inline-flex items-center gap-2 text-sm text-[#AAB7A6] hover:text-[#F0EED9] transition-colors mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] rounded"
         >
           <ArrowLeft size={16} />
           Back to all projects
@@ -50,34 +50,34 @@ export default async function ProjectDetailsPage({ params }: Props) {
         {/* Header */}
         <div className="mb-10">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="font-mono text-xs uppercase px-2.5 py-1 rounded-full border border-[#8B5CF6]/40 text-[#A78BFA] bg-[#8B5CF6]/10">
+            <span className="font-mono text-xs uppercase px-2.5 py-1 rounded-md border border-[#AAB7A6]/35 text-[#F0EED9] bg-[#102330]">
               {project.status === "academic"
                 ? "Academic Project"
                 : project.status === "in-development"
                 ? "In Development"
                 : "Completed"}
             </span>
-            <span className="text-xs font-mono text-[#A1A1AA] bg-[#171720] px-2.5 py-1 rounded">
+            <span className="text-xs font-mono text-[#AAB7A6] bg-[#142A38] border border-[#AAB7A6]/20 px-2.5 py-1 rounded">
               {project.category}
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F5F3FF] mb-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F0EED9] mb-4">
             {project.title}
           </h1>
 
-          <p className="text-[#A1A1AA] text-lg sm:text-xl leading-relaxed max-w-3xl">
+          <p className="text-[#AAB7A6] text-lg sm:text-xl leading-relaxed max-w-3xl">
             {project.shortDescription}
           </p>
         </div>
 
         {/* Action Links & Tech Stack Bar */}
-        <div className="bg-[#171720] border border-[#292536] rounded-xl p-6 mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="text-xs font-mono text-[#8B5CF6] bg-[#8B5CF6]/10 border border-[#8B5CF6]/30 px-3 py-1 rounded-md"
+                className="text-xs font-mono text-[#F0EED9] bg-[#102330] border border-[#AAB7A6]/20 px-3 py-1 rounded-md"
               >
                 {tech}
               </span>
@@ -90,7 +90,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
                 href={project.repositoryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-colors text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
               >
                 <Github size={16} />
                 View Repository
@@ -101,7 +101,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-transparent text-[#A78BFA] border border-[#8B5CF6]/50 rounded-lg hover:bg-[#8B5CF6]/10 transition-colors text-sm font-medium"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-transparent text-[#F0EED9] border border-[#AAB7A6]/40 rounded-lg hover:bg-[#102330] transition-colors text-sm font-medium"
               >
                 <ExternalLink size={16} />
                 Live Demo
@@ -113,30 +113,30 @@ export default async function ProjectDetailsPage({ params }: Props) {
         {/* Detailed Sections */}
         <div className="space-y-10 mb-16">
           {/* Overview */}
-          <section className="bg-[#171720] border border-[#292536] rounded-xl p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-[#F5F3FF] mb-4 flex items-center gap-2.5">
-              <Code2 size={20} className="text-[#8B5CF6]" />
+          <section className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-[#F0EED9] mb-4 flex items-center gap-2.5">
+              <Code2 size={20} className="text-[#F0EED9]" />
               Project Overview &amp; Context
             </h2>
-            <p className="text-[#A1A1AA] leading-relaxed text-base">
+            <p className="text-[#AAB7A6] leading-relaxed text-base">
               {project.description}
             </p>
           </section>
 
           {/* Features */}
-          <section className="bg-[#171720] border border-[#292536] rounded-xl p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-[#F5F3FF] mb-6 flex items-center gap-2.5">
-              <CheckCircle2 size={20} className="text-[#22C55E]" />
+          <section className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-[#F0EED9] mb-6 flex items-center gap-2.5">
+              <CheckCircle2 size={20} className="text-[#F0EED9]" />
               Core Functionality &amp; Implemented Features
             </h2>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {project.features.map((feature, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3 p-3 bg-[#111118] border border-[#292536] rounded-lg"
+                  className="flex items-start gap-3 p-3 bg-[#102330] border border-[#AAB7A6]/20 rounded-lg"
                 >
-                  <span className="text-[#8B5CF6] text-sm mt-0.5" aria-hidden="true">✔</span>
-                  <span className="text-sm text-[#F5F3FF] leading-relaxed">{feature}</span>
+                  <span className="text-[#F0EED9] text-sm mt-0.5" aria-hidden="true">✔</span>
+                  <span className="text-sm text-[#F0EED9] leading-relaxed">{feature}</span>
                 </li>
               ))}
             </ul>
@@ -145,15 +145,15 @@ export default async function ProjectDetailsPage({ params }: Props) {
           {/* Challenges & Learning */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {project.challenges && project.challenges.length > 0 && (
-              <section className="bg-[#171720] border border-[#292536] rounded-xl p-6 sm:p-8 flex flex-col">
-                <h2 className="text-lg font-bold text-[#F5F3FF] mb-4 flex items-center gap-2.5">
-                  <AlertCircle size={18} className="text-yellow-400" />
+              <section className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 sm:p-8 flex flex-col">
+                <h2 className="text-lg font-bold text-[#F0EED9] mb-4 flex items-center gap-2.5">
+                  <AlertCircle size={18} className="text-[#AAB7A6]" />
                   Engineering Challenges
                 </h2>
                 <ul className="space-y-3 flex-1">
                   {project.challenges.map((challenge, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-sm text-[#A1A1AA]">
-                      <span className="text-[#8B5CF6] text-xs mt-1" aria-hidden="true">▹</span>
+                    <li key={idx} className="flex items-start gap-2.5 text-sm text-[#AAB7A6]">
+                      <span className="text-[#F0EED9] text-xs mt-1" aria-hidden="true">▹</span>
                       <span className="leading-relaxed">{challenge}</span>
                     </li>
                   ))}
@@ -162,15 +162,15 @@ export default async function ProjectDetailsPage({ params }: Props) {
             )}
 
             {project.learningOutcomes && project.learningOutcomes.length > 0 && (
-              <section className="bg-[#171720] border border-[#292536] rounded-xl p-6 sm:p-8 flex flex-col">
-                <h2 className="text-lg font-bold text-[#F5F3FF] mb-4 flex items-center gap-2.5">
-                  <Sparkles size={18} className="text-[#A78BFA]" />
+              <section className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 sm:p-8 flex flex-col">
+                <h2 className="text-lg font-bold text-[#F0EED9] mb-4 flex items-center gap-2.5">
+                  <Sparkles size={18} className="text-[#AAB7A6]" />
                   Key Learning Outcomes
                 </h2>
                 <ul className="space-y-3 flex-1">
                   {project.learningOutcomes.map((outcome, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-sm text-[#A1A1AA]">
-                      <span className="text-[#22C55E] text-xs mt-1" aria-hidden="true">▹</span>
+                    <li key={idx} className="flex items-start gap-2.5 text-sm text-[#AAB7A6]">
+                      <span className="text-[#F0EED9] text-xs mt-1" aria-hidden="true">▹</span>
                       <span className="leading-relaxed">{outcome}</span>
                     </li>
                   ))}
@@ -182,8 +182,8 @@ export default async function ProjectDetailsPage({ params }: Props) {
 
         {/* Related Projects */}
         {related.length > 0 && (
-          <div className="pt-10 border-t border-[#292536]">
-            <h2 className="text-xl font-bold text-[#F5F3FF] mb-6">
+          <div className="pt-10 border-t border-[#AAB7A6]/20">
+            <h2 className="text-xl font-bold text-[#F0EED9] mb-6">
               Other Projects
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -197,4 +197,3 @@ export default async function ProjectDetailsPage({ params }: Props) {
     </MainLayout>
   );
 }
-

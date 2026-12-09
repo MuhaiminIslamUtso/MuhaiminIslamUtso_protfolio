@@ -11,58 +11,58 @@ export const metadata: Metadata = {
 const experiences = [
   {
     icon: Code2,
-    title: "AIUB Sports Event Management System",
+    title: "SportSphere (Sports Management System)",
     type: "Academic Project",
     period: "Academic",
     description:
-      "Developed a full desktop application for managing university sports events using C# Windows Forms and Microsoft SQL Server. Gained practical experience in OOP design, database integration, and building complete end-to-end applications.",
+      "Engineered an institutional sports management system using C#, ASP.NET Core (.NET), Microsoft SQL Server, and JavaScript, automating tournament scheduling, team registration, and player profile verification.",
     highlights: [
-      "Object-oriented C# design with multiple interconnected modules",
-      "Relational database design and SQL Server integration",
-      "Windows Forms UI development",
-      "Academic project planning and execution",
+      "Normalized relational database schemas with stored procedures & ACID transactions",
+      "Prevented slot-booking conflicts and data redundancy in MS SQL Server",
+      "Role-specific interfaces for university athletes, coaches, and sports administrators",
+      "Automated equipment inventory and issuance auditing",
     ],
   },
   {
     icon: Layers,
-    title: "Hospital Management System",
+    title: "MediCore (Hospital Management System)",
     type: "Academic Project",
     period: "Academic",
     description:
-      "Built a desktop hospital management system using C# and Windows Forms, managing patients, doctors, and appointments. Applied software design patterns learned in coursework to a real-world domain.",
+      "Developed a modular healthcare management application with C#, ASP.NET Core (.NET), Microsoft SQL Server, and JavaScript handling doctor-patient appointment scheduling, inpatient bed allocation, and automated billing.",
     highlights: [
-      "Multi-entity domain modeling",
-      "Database-backed desktop application",
-      "Multi-form Windows application architecture",
-      "Practical experience with C# class design",
+      "Secure RESTful API endpoints fortified with JWT authentication",
+      "Request validation middleware and encrypted password hashing",
+      "Database indexation on electronic medical records (EMR) for fast lookups",
+      "Automated patient billing generation and inpatient ward management",
     ],
   },
   {
     icon: Tag,
     title: "CampusRide – Mobile App Development",
-    type: "Personal/In Development",
+    type: "Personal / In Development",
     period: "Current",
     description:
-      "Currently developing a university-focused ride-sharing mobile application using React Native with Expo and a planned NestJS backend. Learning full-stack mobile development from design to implementation.",
+      "Developing a university-focused ride-sharing mobile application using React Native with Expo and a NestJS backend. Applying full-stack mobile development from architecture to implementation.",
     highlights: [
-      "React Native and Expo framework exploration",
-      "TypeScript across frontend and backend",
+      "React Native and Expo mobile application development",
+      "TypeScript across both frontend and backend",
       "NestJS backend API architecture",
       "Mobile UX design and component structure",
     ],
   },
   {
     icon: BookOpen,
-    title: "Continuous Technical Learning",
-    type: "Self-directed",
+    title: "Full-Stack Web Engineering & Continuous Learning",
+    type: "Self-Directed",
     period: "Ongoing",
     description:
-      "Actively expanding skills through coursework, personal projects, and hands-on experimentation with modern technologies. Focused on becoming a competent full-stack developer.",
+      "Building production-grade web applications using Next.js (App Router), React, TypeScript, Node.js, Express.js, PostgreSQL, and relational databases while strengthening engineering practices.",
     highlights: [
-      "Web development with React and TypeScript",
-      "Backend development with Node.js and NestJS",
-      "Database design (SQL Server, PostgreSQL)",
-      "Version control with Git and GitHub",
+      "Modern React and Next.js App Router applications with Tailwind CSS",
+      "RESTful API engineering with Node.js, Express.js, NestJS, and ASP.NET Core",
+      "Database engineering across PostgreSQL, MS SQL Server, and MySQL",
+      "Version control and deployment workflows using Git, GitHub, and Vercel",
     ],
   },
 ];
@@ -73,23 +73,23 @@ export default function ExperiencePage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Page header */}
         <div className="mb-12">
-          <p className="font-mono text-[#8B5CF6] text-xs uppercase tracking-widest mb-3">
+          <p className="font-mono text-[#AAB7A6] text-xs uppercase tracking-widest mb-3">
             <span aria-hidden="true">{"// "}</span>experience
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#F5F3FF] mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
             Learning Journey &amp; Practical Development
           </h1>
-          <p className="text-[#A1A1AA] text-lg leading-relaxed">
-            My development experience through academic projects, personal initiatives,
-            and hands-on learning.
+          <p className="text-[#AAB7A6] text-lg leading-relaxed">
+            My development experience through academic projects, technical engineering,
+            and hands-on full-stack development.
           </p>
         </div>
 
         {/* Note */}
-        <div className="mb-10 p-4 bg-[#8B5CF6]/5 border border-[#8B5CF6]/20 rounded-lg">
-          <p className="font-mono text-xs text-[#A78BFA]">
+        <div className="mb-10 p-4 bg-[#102330] border border-[#AAB7A6]/20 rounded-lg">
+          <p className="font-mono text-xs text-[#F0EED9]">
             <span aria-hidden="true">$ </span>
-            No professional employment yet. This section will be updated when professional experience is gained.
+            Actively seeking full-stack software engineering internships and junior developer roles.
           </p>
         </div>
 
@@ -97,7 +97,7 @@ export default function ExperiencePage() {
         <div className="relative space-y-6" role="list" aria-label="Experience timeline">
           {/* Vertical line */}
           <div
-            className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-[#8B5CF6] via-[#292536] to-transparent"
+            className="absolute left-6 top-0 bottom-0 w-px bg-[#AAB7A6]/25"
             aria-hidden="true"
           />
 
@@ -107,36 +107,36 @@ export default function ExperiencePage() {
               <article key={i} className="relative pl-16" role="listitem">
                 {/* Dot */}
                 <div
-                  className="absolute left-4 top-5 w-4 h-4 rounded-full bg-[#8B5CF6] border-2 border-[#09090D] z-10"
+                  className="absolute left-4 top-5 w-4 h-4 rounded-full bg-[#F0EED9] border-2 border-[#091722] z-10"
                   aria-hidden="true"
                 />
 
-                <div className="bg-[#171720] border border-[#292536] rounded-xl p-6">
+                <div className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6">
                   <div className="flex items-start gap-3 mb-4">
-                    <div className="w-9 h-9 rounded-lg bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-center flex-shrink-0">
-                      <Icon size={16} className="text-[#8B5CF6]" />
+                    <div className="w-9 h-9 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center flex-shrink-0">
+                      <Icon size={16} className="text-[#F0EED9]" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <h2 className="text-base font-semibold text-[#F5F3FF]">
+                        <h2 className="text-base font-semibold text-[#F0EED9]">
                           {exp.title}
                         </h2>
-                        <span className="font-mono text-xs text-[#A78BFA] bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 px-2 py-0.5 rounded">
+                        <span className="font-mono text-xs text-[#F0EED9] bg-[#102330] border border-[#AAB7A6]/20 px-2 py-0.5 rounded">
                           {exp.type}
                         </span>
                       </div>
-                      <p className="text-xs font-mono text-[#A1A1AA]">{exp.period}</p>
+                      <p className="text-xs font-mono text-[#AAB7A6]">{exp.period}</p>
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#A1A1AA] leading-relaxed mb-4">
+                  <p className="text-sm text-[#AAB7A6] leading-relaxed mb-4">
                     {exp.description}
                   </p>
 
                   <ul className="space-y-1.5">
                     {exp.highlights.map((h) => (
-                      <li key={h} className="flex items-center gap-2 text-sm text-[#A1A1AA]">
-                        <span className="text-[#8B5CF6] text-xs" aria-hidden="true">▹</span>
+                      <li key={h} className="flex items-center gap-2 text-sm text-[#AAB7A6]">
+                        <span className="text-[#F0EED9] text-xs" aria-hidden="true">▹</span>
                         {h}
                       </li>
                     ))}
@@ -150,4 +150,3 @@ export default function ExperiencePage() {
     </MainLayout>
   );
 }
-

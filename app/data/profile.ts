@@ -7,43 +7,51 @@ export const profile = {
   fullName: "Muhaimin Islam Utso",
   displayName: "UTSO",
   firstName: "Muhaimin",
-  identity: "AIUB Student | Aspiring Full-Stack Developer",
+  identity: "Full-Stack Developer | AIUB CSE Student",
+  roleTitle: "Full-Stack Developer",
+  location: "Dhaka, Bangladesh",
+  phone: "+880 1834512776",
   university: "American International University-Bangladesh (AIUB)",
   department: "Computer Science and Engineering (CSE)",
+  educationPeriod: "2022 – Expected 2027",
   github: "https://github.com/MuhaiminIslamUtso",
   linkedin: "https://www.linkedin.com/in/muhaiminislamutso/",
   facebook: "https://www.facebook.com/muhaimin.islam.raian",
   email: "muhaiminislamutso@gmail.com",
-  bio: "I enjoy learning new technologies, building practical software projects, and improving my development skills through hands-on experience.",
-  longBio: `I'm Muhaimin Islam Utso, a Computer Science and Engineering student at the American International University-Bangladesh (AIUB). My journey into software development started with a fascination for how technology solves real-world problems.
+  objective:
+    "Proactive and detail-oriented Web Developer with hands-on expertise in building production-grade web applications using Next.js, React, Node.js, TypeScript, and C#/.NET. Proven track record in designing type-safe RESTful APIs, relational database schemas, secure authentication systems, and automated payment gateways. Eager to leverage strong problem-solving abilities and modern software engineering practices to deliver high-performance, scalable solutions within an innovative tech team.",
+  bio: "Proactive Web Developer & AIUB CSE student building scalable full-stack web apps with Next.js, React, Node.js, TypeScript, and C#/.NET.",
+  longBio: `I'm Muhaimin Islam Utso, a Web Developer and Computer Science and Engineering student at the American International University-Bangladesh (AIUB) (2022 – Expected 2027). My journey into software development started with a fascination for how well-structured systems solve real-world problems.
 
-I've been building practical projects using C# and Windows Forms for desktop applications, exploring React and React Native for modern web and mobile development, and learning backend development with Node.js and NestJS.
+I specialize in building production-grade web applications using Next.js (App Router), React, TypeScript, Node.js, Express.js, NestJS, and C# / ASP.NET Core (.NET). Across projects like SportSphere and MediCore, I've designed type-safe RESTful APIs, normalized relational database schemas with stored procedures and indexation, and JWT authentication workflows.
 
-Every project I take on teaches me something new — whether it's designing database schemas, building user interfaces, or thinking through application architecture. I'm particularly interested in full-stack development and creating software that is both functional and user-friendly.
+Alongside web engineering, I work with PostgreSQL, Microsoft SQL Server, and MySQL, and continue exploring cross-platform mobile development with React Native and Expo. I'm eager to leverage strong problem-solving abilities and modern software engineering practices within an innovative engineering team.`,
 
-I believe in learning by doing, and I'm always working on something new.`,
+  languages: [
+    { name: "English", proficiency: "Professional Working Proficiency" },
+    { name: "Bengali", proficiency: "Native" },
+  ],
 
   interests: [
     "Full-Stack Web Development",
-    "Mobile Application Development",
-    "Software Architecture",
-    "Database Design",
-    "Open Source Contribution",
-    "Problem Solving",
+    "Type-Safe RESTful APIs",
+    "Relational Database Architecture",
+    "Authentication & Security (JWT)",
+    "Mobile App Development (React Native)",
+    "Problem Solving & System Design",
   ],
 
   currentlyLearning: [
+    "Next.js App Router & Full-Stack Patterns",
+    "ASP.NET Core (.NET) & NestJS Architecture",
     "React Native with Expo",
-    "NestJS backend architecture",
-    "TypeScript patterns",
-    "RESTful API design",
+    "Database Indexing & Query Optimization",
   ],
 
   goals: [
-    "Build production-quality full-stack applications",
-    "Contribute to meaningful open source projects",
-    "Gain professional industry experience",
-    "Grow as a collaborative software developer",
+    "Build high-performance, scalable web applications",
+    "Apply clean software architecture and security best practices",
+    "Collaborate in an innovative software engineering team",
+    "Contribute to impactful open source and academic projects",
   ],
 } as const;
-

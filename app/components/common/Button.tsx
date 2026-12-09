@@ -13,13 +13,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-[#8B5CF6] text-white hover:bg-[#7C3AED] active:bg-[#6D28D9] border border-[#8B5CF6] hover:border-[#7C3AED]",
+    "bg-[#F0EED9] text-[#091722] hover:bg-[#AAB7A6] active:bg-[#AAB7A6]/90 border border-[#F0EED9]",
   secondary:
-    "bg-transparent text-[#A78BFA] hover:bg-[#8B5CF6]/10 border border-[#8B5CF6]/50 hover:border-[#8B5CF6]",
+    "bg-transparent text-[#F0EED9] hover:bg-[#142A38] border border-[#AAB7A6]/40 hover:border-[#F0EED9]",
   ghost:
-    "bg-transparent text-[#A1A1AA] hover:text-[#F5F3FF] hover:bg-[#171720] border border-transparent",
+    "bg-transparent text-[#AAB7A6] hover:text-[#F0EED9] hover:bg-[#142A38] border border-transparent",
   danger:
-    "bg-red-600 text-white hover:bg-red-700 border border-red-600",
+    "bg-red-800 text-[#F0EED9] hover:bg-red-700 border border-red-600",
 };
 
 const sizeClasses: Record<Size, string> = {
@@ -49,7 +49,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={isDisabled}
-        className={`inline-flex items-center justify-center font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090D] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+        className={`inline-flex items-center justify-center font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
         {...rest}
       >
         {loading && (
@@ -85,4 +85,3 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 Button.displayName = "Button";
 
 export default Button;
-

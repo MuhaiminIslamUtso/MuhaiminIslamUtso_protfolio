@@ -33,7 +33,6 @@ interface Cloud {
 export default function DinoGame() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // React state for HUD
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [isGameOver, setIsGameOver] = useState(false);
@@ -41,7 +40,6 @@ export default function DinoGame() {
   const [highScore, setHighScore] = useState(() => GameStorage.getDinoHighScore());
   const [isMuted, setIsMuted] = useState(false);
 
-  // Mutable game state held in refs for 60fps canvas loop
   const gameStateRef = useRef({
     score: 0,
     highScore: 0,
@@ -69,7 +67,6 @@ export default function DinoGame() {
     audioCtx: null as AudioContext | null,
   });
 
-  // Sound effects generator via Web Audio API
   const playSound = useCallback((type: "jump" | "score" | "hit") => {
     if (isMuted) return;
     try {
@@ -125,12 +122,10 @@ export default function DinoGame() {
     }
   }, [isMuted]);
 
-  // Sync high score ref on mount
   useEffect(() => {
     gameStateRef.current.highScore = GameStorage.getDinoHighScore();
   }, []);
 
-  // Jump trigger
   const triggerJump = useCallback(() => {
     const state = gameStateRef.current;
     if (state.dino.isGrounded) {
@@ -140,17 +135,14 @@ export default function DinoGame() {
     }
   }, [playSound]);
 
-  // Duck triggers
   const setDucking = useCallback((ducking: boolean) => {
     const state = gameStateRef.current;
     state.dino.isDucking = ducking;
     if (ducking && !state.dino.isGrounded) {
-      // Fast fall when ducking in mid-air
       state.dino.vy += 2.5;
     }
   }, []);
 
-  // Reset and start new run
   const handleStartGame = useCallback(() => {
     const state = gameStateRef.current;
     state.score = 0;
@@ -165,7 +157,6 @@ export default function DinoGame() {
     state.dino.isDucking = false;
     state.dino.legFrame = 0;
 
-    // Seed background clouds
     state.clouds = [
       { x: 150, y: 40, speed: 1.2, width: 48 },
       { x: 420, y: 70, speed: 0.9, width: 60 },
@@ -178,7 +169,6 @@ export default function DinoGame() {
     setIsPlaying(true);
   }, []);
 
-  // Keyboard handlers
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code === "Space" || e.code === "ArrowUp" || e.key === "w" || e.key === "W") {
@@ -219,7 +209,6 @@ export default function DinoGame() {
     };
   }, [isPlaying, isPaused, isGameOver, triggerJump, setDucking, handleStartGame]);
 
-  // Main 60fps Canvas Loop
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -232,32 +221,26 @@ export default function DinoGame() {
       const state = gameStateRef.current;
       const { dino, groundY } = state;
 
-      // Update game physics if playing and not paused
       if (isPlaying && !isPaused && !isGameOver) {
         state.distance += state.speed;
         state.groundOffset = (state.groundOffset + state.speed) % 24;
 
-        // Score logic: 1 point per 8 distance ticks
         const currentScore = Math.floor(state.distance / 8);
         if (currentScore !== state.score) {
           state.score = currentScore;
           setScore(currentScore);
 
-          // Milestone ding every 100 points
           if (currentScore > 0 && currentScore % 100 === 0) {
             playSound("score");
             state.flashUntil = Date.now() + 1500;
           }
 
-          // Gradually speed up
           state.speed = Math.min(13, 6.5 + currentScore * 0.0035);
         }
 
-        // Dino gravity & jump
         dino.vy += dino.gravity;
         dino.y += dino.vy;
 
-        // Current height & width based on ducking state
         const currentHeight = dino.isDucking && dino.isGrounded ? 26 : 46;
         const currentWidth = dino.isDucking && dino.isGrounded ? 56 : 44;
 
@@ -267,13 +250,11 @@ export default function DinoGame() {
           dino.isGrounded = true;
         }
 
-        // Animate legs while running on ground
         dino.animTick++;
         if (dino.animTick % 6 === 0) {
           dino.legFrame = dino.legFrame === 0 ? 1 : 0;
         }
 
-        // Update clouds
         state.clouds.forEach((cloud) => {
           cloud.x -= cloud.speed;
           if (cloud.x + cloud.width < 0) {
@@ -282,20 +263,17 @@ export default function DinoGame() {
           }
         });
 
-        // Spawn obstacles
         state.nextObstacleDistance -= state.speed;
         if (state.nextObstacleDistance <= 0) {
-          // Choose obstacle type
           const allowBirds = state.score >= 120;
           const rand = Math.random();
 
           if (allowBirds && rand < 0.32) {
-            // Pterodactyl Bird
             const birdLevels: ("low" | "mid" | "high")[] = ["low", "mid", "high"];
             const level = birdLevels[Math.floor(Math.random() * birdLevels.length)];
-            let birdY = groundY - 45; // low (jump over)
-            if (level === "mid") birdY = groundY - 60; // mid (must duck)
-            if (level === "high") birdY = groundY - 85; // high (can run under)
+            let birdY = groundY - 45;
+            if (level === "mid") birdY = groundY - 60;
+            if (level === "high") birdY = groundY - 85;
 
             state.obstacles.push({
               x: canvas.width + 20,
@@ -307,7 +285,6 @@ export default function DinoGame() {
               birdHeightLevel: level,
             });
           } else if (rand < 0.6) {
-            // Small single/double cactus
             const isDouble = Math.random() > 0.5;
             state.obstacles.push({
               x: canvas.width + 20,
@@ -317,7 +294,6 @@ export default function DinoGame() {
               type: isDouble ? "cactus_double" : "cactus_small",
             });
           } else {
-            // Large cactus
             state.obstacles.push({
               x: canvas.width + 20,
               y: groundY - 46,
@@ -327,13 +303,11 @@ export default function DinoGame() {
             });
           }
 
-          // Spacing to next obstacle (fair distance scaling with speed)
           const minGap = 260 + state.speed * 12;
           const extraGap = Math.random() * 220;
           state.nextObstacleDistance = minGap + extraGap;
         }
 
-        // Update obstacles & check collision
         for (let i = state.obstacles.length - 1; i >= 0; i--) {
           const obs = state.obstacles[i];
           obs.x -= state.speed;
@@ -342,7 +316,6 @@ export default function DinoGame() {
             obs.birdFrame = obs.birdFrame === 0 ? 1 : 0;
           }
 
-          // AABB Collision check with modest padding for fair hitboxes
           const padding = 5;
           const dinoBox = {
             left: dino.x + padding,
@@ -375,28 +348,24 @@ export default function DinoGame() {
             break;
           }
 
-          // Remove obstacles offscreen
           if (obs.x + obs.width < -50) {
             state.obstacles.splice(i, 1);
           }
         }
       }
 
-      // ── DRAW FRAME ─────────────────────────────────────────────────────────
+      // ── DRAW FRAME (#091722, #142A38, #F0EED9, #AAB7A6) ───────────────────
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Background
-      ctx.fillStyle = "#0D0D14";
+      ctx.fillStyle = "#091722";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle cyber grid stars
-      ctx.fillStyle = "#292536";
+      ctx.fillStyle = "rgba(170, 183, 166, 0.25)";
       for (let s = 20; s < canvas.width; s += 80) {
         ctx.fillRect(s, 20 + ((s * 7) % 60), 2, 2);
       }
 
-      // Draw clouds
-      ctx.fillStyle = "#252233";
+      ctx.fillStyle = "#142A38";
       state.clouds.forEach((c) => {
         ctx.beginPath();
         ctx.roundRect(c.x, c.y, c.width, 14, 6);
@@ -406,16 +375,14 @@ export default function DinoGame() {
         ctx.fill();
       });
 
-      // Ground Line (Terminal purple neon with dashes)
-      ctx.strokeStyle = "#8B5CF6";
+      ctx.strokeStyle = "#F0EED9";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(0, groundY);
       ctx.lineTo(canvas.width, groundY);
       ctx.stroke();
 
-      // Scrolling ground texture ticks
-      ctx.fillStyle = "#4C1D95";
+      ctx.fillStyle = "rgba(170, 183, 166, 0.3)";
       for (let gx = -state.groundOffset; gx < canvas.width; gx += 20) {
         ctx.fillRect(gx, groundY + 4, 8, 2);
         if (gx % 40 === 0) {
@@ -423,77 +390,51 @@ export default function DinoGame() {
         }
       }
 
-      // Draw Obstacles
       state.obstacles.forEach((obs) => {
         if (obs.type === "cactus_small" || obs.type === "cactus_large" || obs.type === "cactus_double") {
-          // Cyber Cactus (Neon emerald green)
-          ctx.fillStyle = "#22C55E";
+          ctx.fillStyle = "#AAB7A6";
 
-          // Main stem
           ctx.fillRect(obs.x + (obs.width / 2) - 4, obs.y, 8, obs.height);
-
-          // Left arm
           ctx.fillRect(obs.x, obs.y + obs.height * 0.35, 6, 4);
           ctx.fillRect(obs.x, obs.y + obs.height * 0.15, 4, obs.height * 0.25);
-
-          // Right arm
           ctx.fillRect(obs.x + obs.width - 6, obs.y + obs.height * 0.45, 6, 4);
           ctx.fillRect(obs.x + obs.width - 4, obs.y + obs.height * 0.25, 4, obs.height * 0.25);
 
           if (obs.type === "cactus_double") {
-            // Secondary stem
-            ctx.fillStyle = "#16A34A";
+            ctx.fillStyle = "#F0EED9";
             ctx.fillRect(obs.x + 16, obs.y + 6, 6, obs.height - 6);
           }
         } else if (obs.type === "bird") {
-          // Cyber Pterodactyl (Electric purple/rose)
-          ctx.fillStyle = "#C084FC";
-
-          // Bird body
+          ctx.fillStyle = "#F0EED9";
           ctx.fillRect(obs.x + 10, obs.y + 10, 20, 8);
-          // Beak/Head
           ctx.fillRect(obs.x + 2, obs.y + 8, 10, 6);
           ctx.fillRect(obs.x, obs.y + 10, 4, 2);
-          // Eye
-          ctx.fillStyle = "#F5F3FF";
+          ctx.fillStyle = "#091722";
           ctx.fillRect(obs.x + 6, obs.y + 9, 2, 2);
 
-          // Flapping wings
-          ctx.fillStyle = "#A855F7";
+          ctx.fillStyle = "#AAB7A6";
           if (obs.birdFrame === 0) {
-            // Wings UP
             ctx.fillRect(obs.x + 14, obs.y - 2, 8, 12);
             ctx.fillRect(obs.x + 18, obs.y - 8, 6, 8);
           } else {
-            // Wings DOWN
             ctx.fillRect(obs.x + 14, obs.y + 14, 8, 12);
             ctx.fillRect(obs.x + 18, obs.y + 20, 6, 6);
           }
         }
       });
 
-      // Draw Dino (Pixel Style)
       ctx.save();
       ctx.translate(dino.x, dino.y);
 
-      ctx.fillStyle = "#A78BFA"; // Primary Dino color
+      ctx.fillStyle = "#F0EED9";
 
       if (dino.isDucking && dino.isGrounded) {
-        // ── DUCKING DINO ──────────────────────────────────────────────
-        // Low horizontal body
         ctx.fillRect(0, 8, 42, 14);
-        // Low head & snout
         ctx.fillRect(36, 4, 18, 12);
         ctx.fillRect(50, 8, 6, 8);
-        // Eye
-        ctx.fillStyle = isGameOver ? "#EF4444" : "#171720";
-        if (isGameOver) {
-          ctx.fillRect(44, 6, 4, 4);
-        } else {
-          ctx.fillRect(44, 6, 3, 3);
-        }
-        // Legs (ducking run)
-        ctx.fillStyle = "#8B5CF6";
+        ctx.fillStyle = isGameOver ? "#EF4444" : "#091722";
+        ctx.fillRect(44, 6, isGameOver ? 4 : 3, isGameOver ? 4 : 3);
+        ctx.fillStyle = "#AAB7A6";
         if (dino.legFrame === 0) {
           ctx.fillRect(8, 22, 6, 4);
           ctx.fillRect(26, 22, 4, 3);
@@ -502,40 +443,26 @@ export default function DinoGame() {
           ctx.fillRect(24, 22, 6, 4);
         }
       } else {
-        // ── STANDING / JUMPING DINO ───────────────────────────────────
-        // Head & snout
         ctx.fillRect(22, 0, 20, 16);
         ctx.fillRect(38, 4, 6, 12);
-        // Eye (X on game over)
-        ctx.fillStyle = isGameOver ? "#EF4444" : "#171720";
-        if (isGameOver) {
-          ctx.fillRect(28, 4, 4, 4);
-        } else {
-          ctx.fillRect(28, 4, 3, 3);
-        }
+        ctx.fillStyle = isGameOver ? "#EF4444" : "#091722";
+        ctx.fillRect(28, 4, isGameOver ? 4 : 3, isGameOver ? 4 : 3);
 
-        // Body
-        ctx.fillStyle = "#A78BFA";
+        ctx.fillStyle = "#F0EED9";
         ctx.fillRect(12, 16, 22, 18);
-        // Tail
         ctx.fillRect(0, 20, 12, 10);
         ctx.fillRect(2, 16, 6, 6);
-        // Tiny Arm
         ctx.fillRect(32, 22, 6, 4);
 
-        // Legs
-        ctx.fillStyle = "#8B5CF6";
+        ctx.fillStyle = "#AAB7A6";
         if (!dino.isGrounded) {
-          // Mid-air tuck
           ctx.fillRect(16, 34, 4, 8);
           ctx.fillRect(26, 34, 4, 8);
         } else if (dino.legFrame === 0) {
-          // Leg A down, Leg B back
           ctx.fillRect(16, 34, 5, 12);
           ctx.fillRect(16, 44, 8, 2);
           ctx.fillRect(26, 34, 4, 6);
         } else {
-          // Leg A back, Leg B down
           ctx.fillRect(16, 34, 4, 6);
           ctx.fillRect(26, 34, 5, 12);
           ctx.fillRect(26, 44, 8, 2);
@@ -544,19 +471,16 @@ export default function DinoGame() {
 
       ctx.restore();
 
-      // HUD Score display inside canvas top right (Chrome Dino style)
       ctx.font = "bold 13px 'JetBrains Mono', monospace";
       ctx.textAlign = "right";
 
       const padScore = (n: number) => n.toString().padStart(5, "0");
       const isFlashing = Date.now() < state.flashUntil && Math.floor(Date.now() / 150) % 2 === 0;
 
-      // High Score label
-      ctx.fillStyle = "#71717A";
+      ctx.fillStyle = "#AAB7A6";
       ctx.fillText(`HI ${padScore(state.highScore)}`, canvas.width - 95, 24);
 
-      // Current Score
-      ctx.fillStyle = isFlashing ? "#22C55E" : "#F5F3FF";
+      ctx.fillStyle = isFlashing ? "#AAB7A6" : "#F0EED9";
       ctx.fillText(padScore(state.score), canvas.width - 20, 24);
 
       animationFrameId = requestAnimationFrame(render);
@@ -567,31 +491,29 @@ export default function DinoGame() {
   }, [isPlaying, isPaused, isGameOver, playSound]);
 
   return (
-    <div className="bg-[#171720] border border-[#292536] rounded-2xl p-4 sm:p-8 flex flex-col items-center">
-      {/* Game Header Bar */}
+    <div className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-2xl p-4 sm:p-8 flex flex-col items-center">
       <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-center text-xl">
+          <div className="w-10 h-10 rounded-xl bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-xl">
             🦖
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[#F5F3FF]">Chrome Dino Runner</h3>
-            <p className="text-xs text-[#A1A1AA]">
+            <h3 className="text-lg font-bold text-[#F0EED9]">Chrome Dino Runner</h3>
+            <p className="text-xs text-[#AAB7A6]">
               Jump, duck, and dodge cyber obstacles at accelerating speeds.
             </p>
           </div>
         </div>
 
-        {/* Action controls */}
         <div className="flex items-center gap-3 font-mono text-xs">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111118] border border-[#292536] text-[#A78BFA]">
-            <Trophy size={14} className="text-yellow-400" />
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 text-[#F0EED9]">
+            <Trophy size={14} className="text-[#AAB7A6]" />
             <span>HI: {highScore.toString().padStart(5, "0")}</span>
           </div>
 
           <button
             onClick={() => setIsMuted((m) => !m)}
-            className="p-2 rounded-lg bg-[#111118] border border-[#292536] text-[#A1A1AA] hover:text-[#F5F3FF] transition-colors"
+            className="p-2 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] transition-colors"
             title={isMuted ? "Unmute Sound" : "Mute Sound"}
             aria-label={isMuted ? "Unmute audio" : "Mute audio"}
           >
@@ -600,8 +522,7 @@ export default function DinoGame() {
         </div>
       </div>
 
-      {/* Main Canvas Container */}
-      <div className="relative w-full max-w-[800px] aspect-[80/26] bg-[#0D0D14] border-2 border-[#292536] rounded-xl overflow-hidden shadow-2xl">
+      <div className="relative w-full max-w-[800px] aspect-[80/26] bg-[#091722] border border-[#AAB7A6]/25 rounded-xl overflow-hidden shadow-inner">
         <canvas
           ref={canvasRef}
           width={800}
@@ -616,18 +537,17 @@ export default function DinoGame() {
           }}
         />
 
-        {/* Ready Overlay */}
         {!isPlaying && (
-          <div className="absolute inset-0 bg-black/75 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
+          <div className="absolute inset-0 bg-[#091722]/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
             <span className="text-4xl mb-3 animate-bounce">🦖</span>
-            <h4 className="text-xl font-bold text-[#F5F3FF] mb-2">Chrome Dino T-Rex Runner</h4>
-            <p className="text-xs text-[#A1A1AA] max-w-sm mb-6 leading-relaxed">
-              Press <span className="font-mono text-[#8B5CF6]">SPACE</span> or click to jump.
-              Use <span className="font-mono text-[#8B5CF6]">DOWN ARROW</span> to duck under high drones.
+            <h4 className="text-xl font-bold text-[#F0EED9] mb-2">Chrome Dino T-Rex Runner</h4>
+            <p className="text-xs text-[#AAB7A6] max-w-sm mb-6 leading-relaxed">
+              Press <span className="font-mono text-[#F0EED9]">SPACE</span> or click to jump.
+              Use <span className="font-mono text-[#F0EED9]">DOWN ARROW</span> to duck under high drones.
             </p>
             <button
               onClick={handleStartGame}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-colors font-medium text-sm"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
             >
               <Play size={16} />
               Start Running
@@ -635,19 +555,18 @@ export default function DinoGame() {
           </div>
         )}
 
-        {/* Game Over Overlay */}
         {isGameOver && (
-          <div className="absolute inset-0 bg-black/80 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
+          <div className="absolute inset-0 bg-[#091722]/90 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
             <h4 className="text-2xl font-bold text-red-400 mb-1">G A M E   O V E R</h4>
-            <p className="font-mono text-sm text-[#F5F3FF] mb-1">
+            <p className="font-mono text-sm text-[#F0EED9] mb-1">
               Score: {score.toString().padStart(5, "0")}
             </p>
-            <p className="text-xs text-[#A1A1AA] mb-5">
+            <p className="text-xs text-[#AAB7A6] mb-5">
               {score >= highScore && score > 0 ? "🎉 New High Score Recorded!" : "Press Space or Play Again to retry"}
             </p>
             <button
               onClick={handleStartGame}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-colors font-medium text-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
             >
               <RotateCcw size={15} />
               Play Again
@@ -655,13 +574,12 @@ export default function DinoGame() {
           </div>
         )}
 
-        {/* Pause Overlay */}
         {isPaused && !isGameOver && isPlaying && (
-          <div className="absolute inset-0 bg-black/75 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
-            <h4 className="text-xl font-bold text-[#A78BFA] mb-4">Run Paused</h4>
+          <div className="absolute inset-0 bg-[#091722]/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
+            <h4 className="text-xl font-bold text-[#F0EED9] mb-4">Run Paused</h4>
             <button
               onClick={() => setIsPaused(false)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-colors font-medium text-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
             >
               <Play size={15} />
               Resume Run
@@ -670,15 +588,13 @@ export default function DinoGame() {
         )}
       </div>
 
-      {/* Mobile Touch Controls & In-Game Controls */}
       <div className="w-full max-w-[800px] mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* On-screen touch buttons for mobile */}
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <button
             type="button"
             onClick={triggerJump}
             disabled={!isPlaying || isGameOver || isPaused}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-[#C4B5FD] active:bg-[#8B5CF6] active:text-white rounded-xl font-mono text-sm font-bold transition-all disabled:opacity-40"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#102330] border border-[#AAB7A6]/35 text-[#F0EED9] active:bg-[#F0EED9] active:text-[#091722] rounded-xl font-mono text-sm font-bold transition-all disabled:opacity-40"
             aria-label="Jump"
           >
             <ArrowUp size={16} />
@@ -692,7 +608,7 @@ export default function DinoGame() {
             onTouchStart={() => setDucking(true)}
             onTouchEnd={() => setDucking(false)}
             disabled={!isPlaying || isGameOver || isPaused}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#171720] border border-[#292536] text-[#A1A1AA] active:bg-[#8B5CF6]/20 active:text-[#C4B5FD] rounded-xl font-mono text-sm font-bold transition-all disabled:opacity-40"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] active:bg-[#F0EED9] active:text-[#091722] rounded-xl font-mono text-sm font-bold transition-all disabled:opacity-40"
             aria-label="Duck / Crouch"
           >
             <ArrowDown size={16} />
@@ -700,13 +616,12 @@ export default function DinoGame() {
           </button>
         </div>
 
-        {/* Status / Pause Button */}
         <div className="flex items-center gap-2">
           {isPlaying && !isGameOver && (
             <button
               type="button"
               onClick={() => setIsPaused((p) => !p)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#111118] border border-[#292536] text-[#A1A1AA] hover:text-[#F5F3FF] rounded-lg text-xs font-mono"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono"
             >
               {isPaused ? <Play size={14} /> : <Pause size={14} />}
               <span>{isPaused ? "Resume" : "Pause"}</span>
@@ -716,7 +631,7 @@ export default function DinoGame() {
           <button
             type="button"
             onClick={handleStartGame}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#111118] border border-[#292536] text-[#A1A1AA] hover:text-[#F5F3FF] rounded-lg text-xs font-mono"
+            className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono"
           >
             <RotateCcw size={14} />
             <span>Restart</span>
@@ -724,23 +639,21 @@ export default function DinoGame() {
         </div>
       </div>
 
-      {/* Keyboard Controls Legend */}
-      <div className="w-full max-w-[800px] mt-6 pt-5 border-t border-[#292536] flex flex-wrap items-center justify-between gap-3 text-xs text-[#A1A1AA] font-mono">
+      <div className="w-full max-w-[800px] mt-6 pt-5 border-t border-[#AAB7A6]/20 flex flex-wrap items-center justify-between gap-3 text-xs text-[#AAB7A6] font-mono">
         <div className="flex items-center gap-4 flex-wrap">
           <span>
-            <kbd className="px-1.5 py-0.5 rounded bg-[#111118] border border-[#292536] text-[#F5F3FF]">SPACE</kbd> /{" "}
-            <kbd className="px-1.5 py-0.5 rounded bg-[#111118] border border-[#292536] text-[#F5F3FF]">↑</kbd> Jump
+            <kbd className="px-1.5 py-0.5 rounded bg-[#102330] border border-[#AAB7A6]/20 text-[#F0EED9]">SPACE</kbd> /{" "}
+            <kbd className="px-1.5 py-0.5 rounded bg-[#102330] border border-[#AAB7A6]/20 text-[#F0EED9]">↑</kbd> Jump
           </span>
           <span>
-            <kbd className="px-1.5 py-0.5 rounded bg-[#111118] border border-[#292536] text-[#F5F3FF]">↓</kbd> Duck
+            <kbd className="px-1.5 py-0.5 rounded bg-[#102330] border border-[#AAB7A6]/20 text-[#F0EED9]">↓</kbd> Duck
           </span>
           <span>
-            <kbd className="px-1.5 py-0.5 rounded bg-[#111118] border border-[#292536] text-[#F5F3FF]">P</kbd> Pause
+            <kbd className="px-1.5 py-0.5 rounded bg-[#102330] border border-[#AAB7A6]/20 text-[#F0EED9]">P</kbd> Pause
           </span>
         </div>
-        <span className="text-[#8B5CF6]">T-Rex Offline Edition</span>
+        <span className="text-[#F0EED9]">T-Rex Offline Edition</span>
       </div>
     </div>
   );
 }
-

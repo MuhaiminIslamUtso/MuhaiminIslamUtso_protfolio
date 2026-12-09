@@ -8,7 +8,7 @@ import ArcadePreview from "@/app/components/sections/ArcadePreview";
 import ContactCTA from "@/app/components/sections/ContactCTA";
 
 export const metadata: Metadata = {
-  title: "UTSO – Muhaimin Islam Utso | Aspiring Full-Stack Developer",
+  title: "MUHAIMIN ISLAM UTSO | Full-Stack Developer",
 };
 
 export default function HomePage() {

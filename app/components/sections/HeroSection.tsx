@@ -16,7 +16,6 @@ export default function HeroSection() {
   const termRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Check reduced-motion preference
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,39 +23,38 @@ export default function HeroSection() {
 
     let ctx: { revert?: () => void } = {};
 
-    // Dynamically import GSAP to avoid SSR issues
     import("gsap").then(({ default: gsap }) => {
       ctx = gsap.context(() => {
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
         tl.fromTo(
           headingRef.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.8 }
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.7 }
         )
           .fromTo(
             subRef.current,
-            { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.6 },
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.55 },
             "-=0.4"
           )
           .fromTo(
             descRef.current,
-            { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.6 },
-            "-=0.3"
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.55 },
+            "-=0.35"
           )
           .fromTo(
             btnsRef.current,
-            { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.6 },
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.55 },
             "-=0.3"
           )
           .fromTo(
             termRef.current,
-            { opacity: 0, x: 30 },
-            { opacity: 1, x: 0, duration: 0.8 },
-            "-=0.6"
+            { opacity: 0, x: 24 },
+            { opacity: 1, x: 0, duration: 0.7 },
+            "-=0.55"
           );
       }, heroRef);
     });
@@ -68,38 +66,30 @@ export default function HeroSection() {
 
   const terminalLines = [
     "$ whoami",
-    ">> Muhaimin Islam Utso",
+    ">> Muhaimin Islam Utso (MU)",
     "$ cat role.txt",
-    ">> AIUB Student | Aspiring Full-Stack Developer",
-    "$ ls ./skills/",
-    "  C#  JavaScript  TypeScript",
-    "  React  React Native  Node.js",
+    ">> Full-Stack Developer | AIUB CSE Student",
+    "$ ls ./stack/",
+    "  Next.js  React  TypeScript  Node.js",
+    "  NestJS  ASP.NET Core (C#)  SQL Server",
     "$ git status",
-    ">> Always learning, always building",
+    ">> Building scalable, maintainable systems",
   ];
 
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[90vh] flex items-center overflow-hidden"
+      className="relative min-h-[90vh] flex items-center overflow-hidden bg-[#091722]"
       aria-label="Hero section"
     >
-      {/* Background pattern */}
+      {/* Minimal structural hairline grid backdrop */}
       <div
-        className="absolute inset-0 opacity-30"
+        className="absolute inset-0 opacity-20"
         aria-hidden="true"
         style={{
-          backgroundImage: `radial-gradient(circle at 25% 50%, #8B5CF620 0%, transparent 50%),
-                            radial-gradient(circle at 75% 20%, #A78BFA15 0%, transparent 40%)`,
-        }}
-      />
-      <div
-        className="absolute inset-0 opacity-5"
-        aria-hidden="true"
-        style={{
-          backgroundImage: `linear-gradient(#292536 1px, transparent 1px),
-                            linear-gradient(90deg, #292536 1px, transparent 1px)`,
-          backgroundSize: "50px 50px",
+          backgroundImage: `linear-gradient(rgba(170, 183, 166, 0.14) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(170, 183, 166, 0.14) 1px, transparent 1px)`,
+          backgroundSize: "56px 56px",
         }}
       />
 
@@ -108,9 +98,9 @@ export default function HeroSection() {
           {/* Left: Text */}
           <div className="space-y-6">
             {/* Greeting label */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#8B5CF6]/10 border border-[#8B5CF6]/30 rounded-full">
-              <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" aria-hidden="true" />
-              <span className="font-mono text-xs text-[#A78BFA]">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#102330] border border-[#AAB7A6]/20 rounded-full">
+              <span className="w-2 h-2 rounded-full bg-[#F0EED9]" aria-hidden="true" />
+              <span className="font-mono text-xs text-[#AAB7A6]">
                 HELLO, WORLD! I&apos;M
               </span>
             </div>
@@ -118,16 +108,16 @@ export default function HeroSection() {
             {/* Main heading */}
             <h1
               ref={headingRef}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#F5F3FF] leading-tight"
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#F0EED9] leading-tight"
             >
               Muhaimin{" "}
-              <span className="gradient-text">Islam Utso</span>
+              <span className="text-[#AAB7A6]">Islam Utso</span>
             </h1>
 
             {/* Subtitle */}
             <p
               ref={subRef}
-              className="font-mono text-[#8B5CF6] text-lg font-medium"
+              className="font-mono text-[#F0EED9] text-lg font-medium"
             >
               {profile.identity}
             </p>
@@ -135,7 +125,7 @@ export default function HeroSection() {
             {/* Description */}
             <p
               ref={descRef}
-              className="text-[#A1A1AA] text-lg leading-relaxed max-w-lg"
+              className="text-[#AAB7A6] text-lg leading-relaxed max-w-lg"
             >
               {profile.bio}
             </p>
@@ -147,20 +137,20 @@ export default function HeroSection() {
             >
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090D]"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722]"
               >
                 Explore My Projects
                 <ArrowRight size={16} />
               </Link>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-transparent text-[#A78BFA] border border-[#8B5CF6]/50 rounded-lg hover:bg-[#8B5CF6]/10 hover:border-[#8B5CF6] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090D]"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-transparent text-[#F0EED9] border border-[#AAB7A6]/40 rounded-lg hover:bg-[#142A38] hover:border-[#F0EED9] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722]"
               >
                 About Me
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-transparent text-[#A1A1AA] border border-[#292536] rounded-lg hover:text-[#F5F3FF] hover:bg-[#171720] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090D]"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-transparent text-[#AAB7A6] border border-[#AAB7A6]/20 rounded-lg hover:text-[#F0EED9] hover:bg-[#142A38] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722]"
               >
                 Contact Me
               </Link>
@@ -168,7 +158,7 @@ export default function HeroSection() {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-transparent text-[#A1A1AA] border border-[#292536] rounded-lg hover:text-[#F5F3FF] hover:bg-[#171720] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090D]"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-transparent text-[#AAB7A6] border border-[#AAB7A6]/20 rounded-lg hover:text-[#F0EED9] hover:bg-[#142A38] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722]"
                 aria-label="View GitHub profile (opens in new tab)"
               >
                 <Github size={16} />
@@ -178,7 +168,7 @@ export default function HeroSection() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-transparent text-[#A1A1AA] border border-[#292536] rounded-lg hover:text-[#F5F3FF] hover:bg-[#171720] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090D]"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-transparent text-[#AAB7A6] border border-[#AAB7A6]/20 rounded-lg hover:text-[#F0EED9] hover:bg-[#142A38] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722]"
                 aria-label="View LinkedIn profile (opens in new tab)"
               >
                 <Linkedin size={16} />
@@ -188,7 +178,7 @@ export default function HeroSection() {
                 href={profile.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-transparent text-[#A1A1AA] border border-[#292536] rounded-lg hover:text-[#F5F3FF] hover:bg-[#171720] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090D]"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-transparent text-[#AAB7A6] border border-[#AAB7A6]/20 rounded-lg hover:text-[#F0EED9] hover:bg-[#142A38] transition-colors font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722]"
                 aria-label="View Facebook profile (opens in new tab)"
               >
                 <Facebook size={16} />
@@ -198,8 +188,8 @@ export default function HeroSection() {
 
             {/* University badge */}
             <div className="flex items-center gap-2 pt-2">
-              <span className="font-mono text-xs text-[#A1A1AA]">
-                <span className="text-[#8B5CF6]">@</span> {profile.university}
+              <span className="font-mono text-xs text-[#AAB7A6]">
+                <span className="text-[#F0EED9]">@</span> {profile.university}
               </span>
             </div>
           </div>
@@ -220,10 +210,9 @@ export default function HeroSection() {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce"
         aria-hidden="true"
       >
-        <span className="text-[#A1A1AA] text-xs font-mono">scroll</span>
-        <div className="w-px h-6 bg-gradient-to-b from-[#8B5CF6] to-transparent" />
+        <span className="text-[#AAB7A6] text-xs font-mono">scroll</span>
+        <div className="w-px h-6 bg-[#AAB7A6]/50" />
       </div>
     </section>
   );
 }
-

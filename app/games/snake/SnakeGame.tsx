@@ -35,7 +35,6 @@ export default function SnakeGame() {
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(() => GameStorage.getSnakeHighScore("normal"));
 
-  // Direction queue to prevent reverse-direction suicides in same tick
   const nextDirectionRef = useRef<Direction>("UP");
   const moveIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -46,7 +45,6 @@ export default function SnakeGame() {
     }
   };
 
-  // Generate food in empty cell
   const generateFood = useCallback((currentSnake: Point[]): Point => {
     while (true) {
       const rx = Math.floor(Math.random() * GRID_SIZE);
@@ -58,45 +56,46 @@ export default function SnakeGame() {
     }
   }, []);
 
-  // Reset Game
   const resetGame = useCallback(() => {
-    const initSnake = [
+    const initialSnake = [
       { x: 10, y: 10 },
       { x: 10, y: 11 },
       { x: 10, y: 12 },
     ];
-    setSnake(initSnake);
+    setSnake(initialSnake);
+    setFood(generateFood(initialSnake));
     setDirection("UP");
     nextDirectionRef.current = "UP";
     setScore(0);
     setIsGameOver(false);
     setIsPaused(false);
-    setFood(generateFood(initSnake));
+    setHasStarted(true);
   }, [generateFood]);
 
   const handleStart = () => {
     resetGame();
-    setHasStarted(true);
   };
 
-  // Direction handler
   const handleDirectionChange = useCallback(
     (newDir: Direction) => {
-      const current = direction;
-      if (newDir === "UP" && current !== "DOWN") nextDirectionRef.current = "UP";
-      if (newDir === "DOWN" && current !== "UP") nextDirectionRef.current = "DOWN";
-      if (newDir === "LEFT" && current !== "RIGHT") nextDirectionRef.current = "LEFT";
-      if (newDir === "RIGHT" && current !== "LEFT") nextDirectionRef.current = "RIGHT";
+      if (isPaused || isGameOver || !hasStarted) return;
+
+      const cur = direction;
+      if (newDir === "UP" && cur === "DOWN") return;
+      if (newDir === "DOWN" && cur === "UP") return;
+      if (newDir === "LEFT" && cur === "RIGHT") return;
+      if (newDir === "RIGHT" && cur === "LEFT") return;
+
+      nextDirectionRef.current = newDir;
     },
-    [direction]
+    [direction, isPaused, isGameOver, hasStarted]
   );
 
-  // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!hasStarted || isGameOver) return;
 
-      if (e.key === "p" || e.key === "P" || e.key === "Escape") {
+      if (e.key === " " || e.key === "p" || e.key === "P") {
         e.preventDefault();
         setIsPaused((prev) => !prev);
         return;
@@ -123,7 +122,6 @@ export default function SnakeGame() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [hasStarted, isGameOver, isPaused, handleDirectionChange]);
 
-  // Main game loop
   useEffect(() => {
     if (!hasStarted || isPaused || isGameOver) {
       if (moveIntervalRef.current) clearInterval(moveIntervalRef.current);
@@ -143,7 +141,6 @@ export default function SnakeGame() {
         if (dir === "LEFT") newHead.x -= 1;
         if (dir === "RIGHT") newHead.x += 1;
 
-        // Check wall collision
         if (
           newHead.x < 0 ||
           newHead.x >= GRID_SIZE ||
@@ -154,7 +151,6 @@ export default function SnakeGame() {
           return prevSnake;
         }
 
-        // Check self collision
         if (prevSnake.some((seg) => seg.x === newHead.x && seg.y === newHead.y)) {
           setIsGameOver(true);
           return prevSnake;
@@ -162,7 +158,6 @@ export default function SnakeGame() {
 
         const newSnake = [newHead, ...prevSnake];
 
-        // Check food collision
         if (newHead.x === food.x && newHead.y === food.y) {
           setScore((s) => {
             const nextScore = s + 10;
@@ -174,7 +169,7 @@ export default function SnakeGame() {
           });
           setFood(generateFood(newSnake));
         } else {
-          newSnake.pop(); // Remove tail
+          newSnake.pop();
         }
 
         return newSnake;
@@ -187,33 +182,30 @@ export default function SnakeGame() {
   }, [hasStarted, isPaused, isGameOver, difficulty, food, highScore, generateFood]);
 
   return (
-    <div className="flex flex-col items-center max-w-xl mx-auto w-full bg-[#111118] border border-[#292536] rounded-2xl p-6 shadow-2xl">
-      {/* Top Header */}
+    <div className="flex flex-col items-center max-w-xl mx-auto w-full bg-[#142A38] border border-[#AAB7A6]/20 rounded-2xl p-6">
       <div className="w-full flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h3 className="text-xl font-bold text-[#F5F3FF]">Snake Classic</h3>
-          <p className="text-xs text-[#A1A1AA] font-mono">Use Arrow Keys or WASD</p>
+          <h3 className="text-xl font-bold text-[#F0EED9]">Snake Classic</h3>
+          <p className="text-xs text-[#AAB7A6] font-mono">Use Arrow Keys or WASD</p>
         </div>
 
-        {/* Stats */}
         <div className="flex items-center gap-4">
-          <div className="bg-[#171720] border border-[#292536] px-3 py-1.5 rounded-lg text-center">
-            <span className="text-[10px] font-mono text-[#A1A1AA] block uppercase">Score</span>
-            <span className="text-lg font-bold text-[#8B5CF6]">{score}</span>
+          <div className="bg-[#102330] border border-[#AAB7A6]/20 px-3 py-1.5 rounded-lg text-center">
+            <span className="text-[10px] font-mono text-[#AAB7A6] block uppercase">Score</span>
+            <span className="text-lg font-bold text-[#F0EED9]">{score}</span>
           </div>
-          <div className="bg-[#171720] border border-[#292536] px-3 py-1.5 rounded-lg text-center flex items-center gap-2">
-            <Trophy size={16} className="text-yellow-400" />
+          <div className="bg-[#102330] border border-[#AAB7A6]/20 px-3 py-1.5 rounded-lg text-center flex items-center gap-2">
+            <Trophy size={16} className="text-[#AAB7A6]" />
             <div>
-              <span className="text-[10px] font-mono text-[#A1A1AA] block uppercase">High</span>
-              <span className="text-lg font-bold text-yellow-400">{highScore}</span>
+              <span className="text-[10px] font-mono text-[#AAB7A6] block uppercase">High</span>
+              <span className="text-lg font-bold text-[#F0EED9]">{highScore}</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Difficulty Selector */}
-      <div className="w-full flex items-center justify-between gap-2 mb-4 pb-4 border-b border-[#292536]">
-        <span className="text-xs font-mono text-[#A1A1AA]">Difficulty:</span>
+      <div className="w-full flex items-center justify-between gap-2 mb-4 pb-4 border-b border-[#AAB7A6]/20">
+        <span className="text-xs font-mono text-[#AAB7A6]">Difficulty:</span>
         <div className="flex gap-1.5">
           {(["easy", "normal", "hard"] as Difficulty[]).map((d) => (
             <button
@@ -222,8 +214,8 @@ export default function SnakeGame() {
               disabled={hasStarted && !isGameOver}
               className={`px-3 py-1 rounded text-xs font-mono uppercase transition-colors ${
                 difficulty === d
-                  ? "bg-[#8B5CF6] text-white font-bold"
-                  : "bg-[#171720] text-[#A1A1AA] hover:text-[#F5F3FF]"
+                  ? "bg-[#F0EED9] text-[#091722] font-bold"
+                  : "bg-[#102330] text-[#AAB7A6] hover:text-[#F0EED9]"
               } disabled:opacity-50`}
             >
               {d}
@@ -232,9 +224,7 @@ export default function SnakeGame() {
         </div>
       </div>
 
-      {/* Playfield Canvas/Grid */}
-      <div className="relative w-full aspect-square max-w-[400px] bg-[#09090D] border-2 border-[#292536] rounded-xl overflow-hidden shadow-inner">
-        {/* Render grid cells */}
+      <div className="relative w-full aspect-square max-w-[400px] bg-[#091722] border border-[#AAB7A6]/25 rounded-xl overflow-hidden shadow-inner">
         <div
           className="w-full h-full grid"
           style={{
@@ -255,11 +245,11 @@ export default function SnakeGame() {
                 key={idx}
                 className={`transition-colors duration-75 ${
                   isHead
-                    ? "bg-[#A78BFA] rounded-sm scale-95 shadow-sm"
+                    ? "bg-[#F0EED9] rounded-sm scale-95 shadow-sm"
                     : isBody
-                    ? "bg-[#8B5CF6] rounded-sm scale-90"
+                    ? "bg-[#AAB7A6] rounded-sm scale-90"
                     : isFood
-                    ? "bg-[#22C55E] rounded-full scale-75 animate-pulse shadow-sm"
+                    ? "bg-[#F0EED9] rounded-full scale-75 animate-pulse shadow-sm"
                     : ""
                 }`}
               />
@@ -267,16 +257,15 @@ export default function SnakeGame() {
           })}
         </div>
 
-        {/* Start / Game Over / Paused Overlays */}
         {!hasStarted && (
-          <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
-            <h4 className="text-xl font-bold text-[#F5F3FF] mb-2">Ready to Play?</h4>
-            <p className="text-xs text-[#A1A1AA] max-w-xs mb-6">
-              Collect green pellets to grow your snake. Avoid running into boundaries or yourself!
+          <div className="absolute inset-0 bg-[#091722]/85 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
+            <h4 className="text-xl font-bold text-[#F0EED9] mb-2">Ready to Play?</h4>
+            <p className="text-xs text-[#AAB7A6] max-w-xs mb-6">
+              Collect pellets to grow your snake. Avoid running into boundaries or yourself!
             </p>
             <button
               onClick={handleStart}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-colors font-medium text-sm"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
             >
               <Play size={16} />
               Start Game
@@ -285,15 +274,15 @@ export default function SnakeGame() {
         )}
 
         {isGameOver && (
-          <div className="absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
-            <h4 className="text-2xl font-bold text-red-500 mb-2">Game Over!</h4>
-            <p className="text-sm text-[#F5F3FF] mb-1">Final Score: {score}</p>
-            <p className="text-xs text-[#A1A1AA] mb-6">
+          <div className="absolute inset-0 bg-[#091722]/90 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
+            <h4 className="text-2xl font-bold text-red-400 mb-2">Game Over!</h4>
+            <p className="text-sm text-[#F0EED9] mb-1">Final Score: {score}</p>
+            <p className="text-xs text-[#AAB7A6] mb-6">
               {score >= highScore && score > 0 ? "🎉 New High Score!" : "Good effort!"}
             </p>
             <button
               onClick={handleStart}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-colors font-medium text-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
             >
               <RotateCcw size={16} />
               Play Again
@@ -302,11 +291,11 @@ export default function SnakeGame() {
         )}
 
         {isPaused && !isGameOver && hasStarted && (
-          <div className="absolute inset-0 bg-black/75 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
-            <h4 className="text-xl font-bold text-[#A78BFA] mb-4">Game Paused</h4>
+          <div className="absolute inset-0 bg-[#091722]/85 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
+            <h4 className="text-xl font-bold text-[#F0EED9] mb-4">Game Paused</h4>
             <button
               onClick={() => setIsPaused(false)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-colors font-medium text-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
             >
               <Play size={16} />
               Resume
@@ -315,14 +304,12 @@ export default function SnakeGame() {
         )}
       </div>
 
-      {/* Control Actions & Mobile D-pad */}
       <div className="w-full mt-6 space-y-4">
-        {/* Action buttons */}
         <div className="flex items-center justify-center gap-3">
           {hasStarted && !isGameOver && (
             <button
               onClick={() => setIsPaused((p) => !p)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#171720] border border-[#292536] text-[#A1A1AA] hover:text-[#F5F3FF] rounded-lg text-xs font-mono transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono transition-colors"
             >
               {isPaused ? <Play size={14} /> : <Pause size={14} />}
               {isPaused ? "Resume (P)" : "Pause (P)"}
@@ -331,7 +318,7 @@ export default function SnakeGame() {
           {hasStarted && (
             <button
               onClick={resetGame}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#171720] border border-[#292536] text-[#A1A1AA] hover:text-[#F5F3FF] rounded-lg text-xs font-mono transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono transition-colors"
             >
               <RotateCcw size={14} />
               Restart
@@ -339,9 +326,8 @@ export default function SnakeGame() {
           )}
         </div>
 
-        {/* Mobile On-Screen D-Pad Controls */}
         <div className="block sm:hidden pt-2">
-          <p className="text-[11px] font-mono text-center text-[#A1A1AA] mb-2">
+          <p className="text-[11px] font-mono text-center text-[#AAB7A6] mb-2">
             Touch Controls
           </p>
           <div className="grid grid-cols-3 gap-2 w-48 mx-auto">
@@ -349,7 +335,7 @@ export default function SnakeGame() {
             <button
               onClick={() => handleDirectionChange("UP")}
               aria-label="Move Up"
-              className="p-3 bg-[#171720] active:bg-[#8B5CF6] border border-[#292536] rounded-xl flex items-center justify-center text-[#F5F3FF]"
+              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9]"
             >
               <ArrowUp size={20} />
             </button>
@@ -358,21 +344,21 @@ export default function SnakeGame() {
             <button
               onClick={() => handleDirectionChange("LEFT")}
               aria-label="Move Left"
-              className="p-3 bg-[#171720] active:bg-[#8B5CF6] border border-[#292536] rounded-xl flex items-center justify-center text-[#F5F3FF]"
+              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9]"
             >
               <ArrowLeft size={20} />
             </button>
             <button
               onClick={() => handleDirectionChange("DOWN")}
               aria-label="Move Down"
-              className="p-3 bg-[#171720] active:bg-[#8B5CF6] border border-[#292536] rounded-xl flex items-center justify-center text-[#F5F3FF]"
+              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9]"
             >
               <ArrowDown size={20} />
             </button>
             <button
               onClick={() => handleDirectionChange("RIGHT")}
               aria-label="Move Right"
-              className="p-3 bg-[#171720] active:bg-[#8B5CF6] border border-[#292536] rounded-xl flex items-center justify-center text-[#F5F3FF]"
+              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9]"
             >
               <ArrowRight size={20} />
             </button>

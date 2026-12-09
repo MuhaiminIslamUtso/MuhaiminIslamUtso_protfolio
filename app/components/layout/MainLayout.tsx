@@ -9,7 +9,7 @@ interface MainLayoutProps {
 
 export default function MainLayout({ children, noFooter = false }: MainLayoutProps) {
   return (
-    <div className="flex flex-col min-h-screen bg-[#09090D]">
+    <div className="flex flex-col min-h-screen bg-[#091722]">
       <Navbar />
       <main className="flex-1 pt-16" id="main-content">
         {children}
@@ -18,4 +18,3 @@ export default function MainLayout({ children, noFooter = false }: MainLayoutPro
     </div>
   );
 }
-
