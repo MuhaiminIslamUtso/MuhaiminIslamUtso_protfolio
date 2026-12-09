@@ -28,14 +28,14 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+              className="group liquid-btn min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#E2DFC8] active:bg-[#E2DFC8] transition-colors text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
             >
               <Home size={16} />
               Return Home
             </Link>
             <Link
               href="/projects"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-transparent text-[#F0EED9] border border-[#AAB7A6]/40 rounded-lg hover:bg-[#102330] transition-colors text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+              className="group liquid-btn min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#102330]/75 text-[#F0EED9] border border-[#AAB7A6]/35 rounded-xl hover:bg-[#142A38] hover:border-[#F0EED9] active:bg-[#142A38] active:border-[#F0EED9] transition-colors text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
             >
               <ArrowLeft size={16} />
               Browse Projects

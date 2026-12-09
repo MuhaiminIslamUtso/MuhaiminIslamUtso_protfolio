@@ -212,10 +212,10 @@ export default function MemoryGame() {
               <button
                 key={d}
                 onClick={() => handleDifficultyChange(d)}
-                className={`px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono uppercase transition-colors ${
+                className={`min-h-[44px] px-3 py-2 rounded-lg text-[11px] sm:text-xs font-mono uppercase transition-colors ${
                   difficulty === d
                     ? "bg-[#F0EED9] text-[#091722] font-bold"
-                    : "bg-[#102330] text-[#AAB7A6] hover:text-[#F0EED9]"
+                    : "bg-[#102330] text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9]"
                 }`}
               >
                 {d} ({DIFFICULTY_PAIRS[d]})
@@ -226,7 +226,7 @@ export default function MemoryGame() {
 
         <button
           onClick={setupGame}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono transition-colors"
+          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] rounded-lg text-xs font-mono transition-colors"
         >
           <RotateCcw size={12} />
           Reset
@@ -293,7 +293,7 @@ export default function MemoryGame() {
           </p>
           <button
             onClick={setupGame}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors text-sm font-semibold"
+            className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] transition-colors text-sm font-semibold"
           >
             <RotateCcw size={16} />
             Play Again

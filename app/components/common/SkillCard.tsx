@@ -1,3 +1,7 @@
+"use client";
+
+import LiquidGlassSurface from "@/app/components/common/LiquidGlassSurface";
+
 interface SkillCardProps {
   name: string;
   description?: string;
@@ -6,10 +10,10 @@ interface SkillCardProps {
 
 export default function SkillCard({ name, description, icon }: SkillCardProps) {
   return (
-    <div className="group flex items-start gap-3 p-4 bg-[#142A38] border border-[#AAB7A6]/20 rounded-lg transition-all duration-200 hover:border-[#F0EED9]/45 hover:bg-[#193445]">
+    <LiquidGlassSurface className="group flex items-start gap-3 p-4 rounded-xl min-w-0">
       {/* Icon badge */}
       <div
-        className="flex-shrink-0 w-10 h-10 rounded-md bg-[#102330] border border-[#AAB7A6]/25 flex items-center justify-center"
+        className="flex-shrink-0 w-10 h-10 rounded-lg bg-[#102330]/85 border border-[#AAB7A6]/25 flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:border-[#F0EED9]/45"
         aria-hidden="true"
       >
         <span className="font-mono text-[#F0EED9] text-xs font-bold leading-none">
@@ -18,8 +22,8 @@ export default function SkillCard({ name, description, icon }: SkillCardProps) {
       </div>
 
       {/* Text */}
-      <div>
-        <p className="text-sm font-semibold text-[#F0EED9] group-hover:text-[#F0EED9] transition-colors">
+      <div className="min-w-0">
+        <p className="text-sm font-semibold text-[#F0EED9] transition-colors">
           {name}
         </p>
         {description && (
@@ -28,6 +32,6 @@ export default function SkillCard({ name, description, icon }: SkillCardProps) {
           </p>
         )}
       </div>
-    </div>
+    </LiquidGlassSurface>
   );
 }

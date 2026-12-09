@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import MainLayout from "@/app/components/layout/MainLayout";
 import { GraduationCap, Calendar, MapPin, BookOpen, Award, School } from "lucide-react";
+import LiquidGlassSurface from "@/app/components/common/LiquidGlassSurface";
+import ScrollReveal from "@/app/components/common/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Education",
@@ -69,83 +71,85 @@ export default function EducationPage() {
 
         {/* Education Timeline */}
         <div className="space-y-8">
-          {educationHistory.map((item) => {
+          {educationHistory.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <section key={item.id} aria-labelledby={`${item.id}-heading`}>
-                <div className="relative bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 sm:p-8 hover:border-[#F0EED9]/45 transition-colors">
-                  {/* Left accent bar */}
-                  <div
-                    className="absolute top-0 left-0 bottom-0 w-1 bg-[#F0EED9] rounded-l-xl"
-                    aria-hidden="true"
-                  />
+              <ScrollReveal key={item.id} delay={idx * 80}>
+                <section aria-labelledby={`${item.id}-heading`}>
+                  <LiquidGlassSurface className="relative rounded-2xl p-6 sm:p-8">
+                    {/* Left accent bar */}
+                    <div
+                      className="absolute top-0 left-0 bottom-0 w-1 bg-[#F0EED9] rounded-l-2xl"
+                      aria-hidden="true"
+                    />
 
-                  <div className="pl-3 sm:pl-4">
-                    {/* Header: Level & Badge */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="font-mono text-xs text-[#AAB7A6] uppercase tracking-wider">
-                        {item.level}
-                      </span>
-                      <span
-                        className={`text-xs font-mono px-2.5 py-0.5 rounded-md border ${
-                          item.statusBadge === "Currently Enrolled"
-                            ? "bg-[#F0EED9] text-[#091722] border-[#F0EED9] font-semibold"
-                            : "bg-[#102330] text-[#F0EED9] border-[#AAB7A6]/25"
-                        }`}
-                      >
-                        {item.statusBadge}
-                      </span>
-                    </div>
-
-                    {/* Institution title */}
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center flex-shrink-0 text-[#F0EED9]">
-                        <Icon size={22} />
-                      </div>
-                      <div>
-                        <h2
-                          id={`${item.id}-heading`}
-                          className="text-xl sm:text-2xl font-bold text-[#F0EED9]"
+                    <div className="pl-3 sm:pl-4">
+                      {/* Header: Level & Badge */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span className="font-mono text-xs text-[#AAB7A6] uppercase tracking-wider">
+                          {item.level}
+                        </span>
+                        <span
+                          className={`text-xs font-mono px-2.5 py-0.5 rounded-md border ${
+                            item.statusBadge === "Currently Enrolled"
+                              ? "bg-[#F0EED9] text-[#091722] border-[#F0EED9] font-semibold"
+                              : "bg-[#102330] text-[#F0EED9] border-[#AAB7A6]/25"
+                          }`}
                         >
-                          {item.institution}
-                        </h2>
-                        <p className="text-[#AAB7A6] font-medium text-sm sm:text-base mt-0.5">
-                          {item.degree}
+                          {item.statusBadge}
+                        </span>
+                      </div>
+
+                      {/* Institution title */}
+                      <div className="flex items-start gap-4 mb-4">
+                        <div className="w-12 h-12 rounded-xl bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center flex-shrink-0 text-[#F0EED9]">
+                          <Icon size={22} />
+                        </div>
+                        <div className="min-w-0">
+                          <h2
+                            id={`${item.id}-heading`}
+                            className="text-xl sm:text-2xl font-bold text-[#F0EED9]"
+                          >
+                            {item.institution}
+                          </h2>
+                          <p className="text-[#AAB7A6] font-medium text-sm sm:text-base mt-0.5">
+                            {item.degree}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Details row */}
+                      <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-4 text-xs sm:text-sm text-[#AAB7A6]">
+                        <div className="flex items-center gap-1.5">
+                          <MapPin size={14} className="text-[#F0EED9]" />
+                          <span>{item.location}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <Calendar size={14} className="text-[#F0EED9]" />
+                          <span>{item.period}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <BookOpen size={14} className="text-[#F0EED9]" />
+                          <span>Science Track</span>
+                        </div>
+                      </div>
+
+                      {/* Terminal Status / Discipline Note */}
+                      <div className="p-3.5 bg-[#102330]/90 border border-[#AAB7A6]/20 rounded-lg mb-4">
+                        <p className="text-xs font-mono text-[#F0EED9] leading-relaxed">
+                          <span aria-hidden="true" className="text-[#AAB7A6]">$ </span>
+                          {item.statusNote}
                         </p>
                       </div>
-                    </div>
 
-                    {/* Details row */}
-                    <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-4 text-xs sm:text-sm text-[#AAB7A6]">
-                      <div className="flex items-center gap-1.5">
-                        <MapPin size={14} className="text-[#F0EED9]" />
-                        <span>{item.location}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Calendar size={14} className="text-[#F0EED9]" />
-                        <span>{item.period}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <BookOpen size={14} className="text-[#F0EED9]" />
-                        <span>Science Track</span>
-                      </div>
-                    </div>
-
-                    {/* Terminal Status / Discipline Note */}
-                    <div className="p-3.5 bg-[#102330] border border-[#AAB7A6]/20 rounded-lg mb-4">
-                      <p className="text-xs font-mono text-[#F0EED9] leading-relaxed">
-                        <span aria-hidden="true" className="text-[#AAB7A6]">$ </span>
-                        {item.statusNote}
+                      {/* Description */}
+                      <p className="text-sm text-[#AAB7A6] leading-relaxed">
+                        {item.description}
                       </p>
                     </div>
-
-                    {/* Description */}
-                    <p className="text-sm text-[#AAB7A6] leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </section>
+                  </LiquidGlassSurface>
+                </section>
+              </ScrollReveal>
             );
           })}
         </div>

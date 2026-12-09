@@ -14,6 +14,9 @@ export default function Footer() {
   const col1 = navItems.slice(0, half);
   const col2 = navItems.slice(half);
 
+  const socialIconClass =
+    "group liquid-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#142A38]/65 border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] hover:border-[#F0EED9]/45 hover:bg-[#193445]/80 active:text-[#F0EED9] active:border-[#F0EED9]/45 active:bg-[#193445]/80 backdrop-blur-md shadow-[inset_0_1px_0_rgba(240,238,217,0.1)] transition-all";
+
   return (
     <footer
       className="bg-[#102330] border-t border-[#AAB7A6]/20 mt-auto"
@@ -27,58 +30,58 @@ export default function Footer() {
             <p className="text-sm text-[#AAB7A6] leading-relaxed max-w-xs">
               {profile.identity}. Building practical, scalable software solutions every day.
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-md bg-[#142A38] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] hover:border-[#F0EED9]/50 transition-colors"
+                className={socialIconClass}
                 aria-label="GitHub profile"
               >
-                <Github size={18} />
+                <Github size={17} className="transition-transform duration-200 group-hover:-translate-y-0.5" />
               </a>
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-md bg-[#142A38] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] hover:border-[#F0EED9]/50 transition-colors"
+                className={socialIconClass}
                 aria-label="LinkedIn profile"
               >
-                <Linkedin size={18} />
+                <Linkedin size={17} className="transition-transform duration-200 group-hover:-translate-y-0.5" />
               </a>
               <a
                 href={profile.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-md bg-[#142A38] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] hover:border-[#F0EED9]/50 transition-colors"
+                className={socialIconClass}
                 aria-label="Facebook profile"
               >
-                <Facebook size={18} />
+                <Facebook size={17} className="transition-transform duration-200 group-hover:-translate-y-0.5" />
               </a>
               {profile.email && (
                 <a
                   href={`mailto:${profile.email}`}
-                  className="p-2 rounded-md bg-[#142A38] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] hover:border-[#F0EED9]/50 transition-colors"
+                  className={socialIconClass}
                   aria-label="Send email"
                 >
-                  <Mail size={18} />
+                  <Mail size={17} className="transition-transform duration-200 group-hover:-translate-y-0.5" />
                 </a>
               )}
             </div>
           </div>
 
           {/* Quick links */}
-          <div className="md:col-span-2 grid grid-cols-2 gap-6">
+          <div className="md:col-span-2 grid grid-cols-1 min-[360px]:grid-cols-2 gap-4 sm:gap-6">
             <div>
-              <h3 className="text-xs font-mono text-[#F0EED9] uppercase tracking-widest mb-4">
+              <h3 className="text-xs font-mono text-[#F0EED9] uppercase tracking-widest mb-3">
                 Navigation
               </h3>
-              <ul className="space-y-2">
+              <ul className="space-y-1">
                 {col1.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-[#AAB7A6] hover:text-[#F0EED9] transition-colors"
+                      className="min-h-[44px] inline-flex items-center text-sm text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -87,15 +90,15 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-mono text-[#F0EED9] uppercase tracking-widest mb-4">
+              <h3 className="text-xs font-mono text-[#F0EED9] uppercase tracking-widest mb-3 hidden min-[360px]:block">
                 &nbsp;
               </h3>
-              <ul className="space-y-2 mt-0">
+              <ul className="space-y-1 mt-0">
                 {col2.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-[#AAB7A6] hover:text-[#F0EED9] transition-colors"
+                      className="min-h-[44px] inline-flex items-center text-sm text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors"
                     >
                       {item.label}
                     </Link>

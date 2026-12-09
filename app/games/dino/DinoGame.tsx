@@ -513,7 +513,7 @@ export default function DinoGame() {
 
           <button
             onClick={() => setIsMuted((m) => !m)}
-            className="p-2 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] transition-colors"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] active:scale-95 transition-all"
             title={isMuted ? "Unmute Sound" : "Mute Sound"}
             aria-label={isMuted ? "Unmute audio" : "Mute audio"}
           >
@@ -547,7 +547,7 @@ export default function DinoGame() {
             </p>
             <button
               onClick={handleStartGame}
-              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] active:scale-[0.98] transition-all font-semibold text-xs sm:text-sm"
             >
               <Play size={16} />
               Start Running
@@ -566,7 +566,7 @@ export default function DinoGame() {
             </p>
             <button
               onClick={handleStartGame}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] active:scale-[0.98] transition-all font-semibold text-xs sm:text-sm"
             >
               <RotateCcw size={15} />
               Play Again
@@ -579,7 +579,7 @@ export default function DinoGame() {
             <h4 className="text-lg sm:text-xl font-bold text-[#F0EED9] mb-4">Run Paused</h4>
             <button
               onClick={() => setIsPaused(false)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] active:scale-[0.98] transition-all font-semibold text-xs sm:text-sm"
             >
               <Play size={15} />
               Resume Run
@@ -592,9 +592,16 @@ export default function DinoGame() {
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <button
             type="button"
-            onClick={triggerJump}
+            onPointerDown={(e) => {
+              e.preventDefault();
+              triggerJump();
+            }}
+            onClick={() => {
+              /* fallback for keyboard activation */
+              triggerJump();
+            }}
             disabled={!isPlaying || isGameOver || isPaused}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 bg-[#102330] border border-[#AAB7A6]/35 text-[#F0EED9] active:bg-[#F0EED9] active:text-[#091722] rounded-xl font-mono text-xs sm:text-sm font-bold transition-all disabled:opacity-40 touch-none select-none"
+            className="flex-1 sm:flex-none min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 bg-[#102330] border border-[#AAB7A6]/35 text-[#F0EED9] hover:border-[#F0EED9]/60 active:bg-[#F0EED9] active:text-[#091722] rounded-xl font-mono text-xs sm:text-sm font-bold transition-all disabled:opacity-40 touch-none select-none"
             aria-label="Jump"
           >
             <ArrowUp size={16} />
@@ -603,12 +610,15 @@ export default function DinoGame() {
 
           <button
             type="button"
-            onMouseDown={() => setDucking(true)}
-            onMouseUp={() => setDucking(false)}
-            onTouchStart={() => setDucking(true)}
-            onTouchEnd={() => setDucking(false)}
+            onPointerDown={(e) => {
+              e.preventDefault();
+              setDucking(true);
+            }}
+            onPointerUp={() => setDucking(false)}
+            onPointerCancel={() => setDucking(false)}
+            onPointerLeave={() => setDucking(false)}
             disabled={!isPlaying || isGameOver || isPaused}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] active:bg-[#F0EED9] active:text-[#091722] rounded-xl font-mono text-xs sm:text-sm font-bold transition-all disabled:opacity-40 touch-none select-none"
+            className="flex-1 sm:flex-none min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] hover:border-[#F0EED9]/45 active:bg-[#F0EED9] active:text-[#091722] rounded-xl font-mono text-xs sm:text-sm font-bold transition-all disabled:opacity-40 touch-none select-none"
             aria-label="Duck / Crouch"
           >
             <ArrowDown size={16} />
@@ -621,7 +631,7 @@ export default function DinoGame() {
             <button
               type="button"
               onClick={() => setIsPaused((p) => !p)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] rounded-xl text-xs font-mono transition-colors"
             >
               {isPaused ? <Play size={14} /> : <Pause size={14} />}
               <span>{isPaused ? "Resume" : "Pause"}</span>
@@ -631,7 +641,7 @@ export default function DinoGame() {
           <button
             type="button"
             onClick={handleStartGame}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] rounded-xl text-xs font-mono transition-colors"
           >
             <RotateCcw size={14} />
             <span>Restart</span>

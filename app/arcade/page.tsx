@@ -57,13 +57,13 @@ export default function ArcadePage() {
         </div>
 
         {/* Game Switcher Tabs - Order: Dino, Snake, Memory, Platformer */}
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-10">
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8 sm:mb-10">
           <button
             onClick={() => handleSelectGame("dino")}
-            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+            className={`liquid-btn min-h-[44px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
               activeGame === "dino"
                 ? "bg-[#F0EED9] text-[#091722] font-semibold border border-[#F0EED9]"
-                : "bg-[#142A38] text-[#AAB7A6] hover:text-[#F0EED9] border border-[#AAB7A6]/20"
+                : "bg-[#142A38]/70 backdrop-blur-md text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] border border-[#AAB7A6]/20"
             }`}
           >
             <span role="img" aria-hidden="true">🦖</span>
@@ -72,10 +72,10 @@ export default function ArcadePage() {
 
           <button
             onClick={() => handleSelectGame("snake")}
-            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+            className={`liquid-btn min-h-[44px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
               activeGame === "snake"
                 ? "bg-[#F0EED9] text-[#091722] font-semibold border border-[#F0EED9]"
-                : "bg-[#142A38] text-[#AAB7A6] hover:text-[#F0EED9] border border-[#AAB7A6]/20"
+                : "bg-[#142A38]/70 backdrop-blur-md text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] border border-[#AAB7A6]/20"
             }`}
           >
             <span role="img" aria-hidden="true">🐍</span>
@@ -84,10 +84,10 @@ export default function ArcadePage() {
 
           <button
             onClick={() => handleSelectGame("memory")}
-            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+            className={`liquid-btn min-h-[44px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
               activeGame === "memory"
                 ? "bg-[#F0EED9] text-[#091722] font-semibold border border-[#F0EED9]"
-                : "bg-[#142A38] text-[#AAB7A6] hover:text-[#F0EED9] border border-[#AAB7A6]/20"
+                : "bg-[#142A38]/70 backdrop-blur-md text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] border border-[#AAB7A6]/20"
             }`}
           >
             <span role="img" aria-hidden="true">🃏</span>
@@ -96,10 +96,10 @@ export default function ArcadePage() {
 
           <button
             onClick={() => handleSelectGame("adventure")}
-            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+            className={`liquid-btn min-h-[44px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
               activeGame === "adventure"
                 ? "bg-[#F0EED9] text-[#091722] font-semibold border border-[#F0EED9]"
-                : "bg-[#142A38] text-[#AAB7A6] hover:text-[#F0EED9] border border-[#AAB7A6]/20"
+                : "bg-[#142A38]/70 backdrop-blur-md text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] border border-[#AAB7A6]/20"
             }`}
           >
             <span role="img" aria-hidden="true">🏃</span>

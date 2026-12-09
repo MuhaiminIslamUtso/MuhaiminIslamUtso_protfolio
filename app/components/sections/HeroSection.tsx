@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Github, Linkedin, Facebook } from "@/app/components/common/Icons";
 import { profile } from "@/app/data/profile";
 import TerminalWindow from "@/app/components/common/TerminalWindow";
+import LiquidGlassButton from "@/app/components/common/LiquidGlassButton";
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -29,32 +29,32 @@ export default function HeroSection() {
 
         tl.fromTo(
           headingRef.current,
-          { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, duration: 0.7 }
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.65 }
         )
           .fromTo(
             subRef.current,
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.55 },
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.5 },
             "-=0.4"
           )
           .fromTo(
             descRef.current,
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.55 },
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.5 },
             "-=0.35"
           )
           .fromTo(
             btnsRef.current,
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.55 },
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.5 },
             "-=0.3"
           )
           .fromTo(
             termRef.current,
-            { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.65 },
-            "-=0.5"
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.6 },
+            "-=0.45"
           );
       }, heroRef);
     });
@@ -79,12 +79,12 @@ export default function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[calc(100vh-4rem)] lg:min-h-[88vh] flex items-center overflow-hidden bg-[#091722]"
+      className="relative min-h-[calc(100vh-5rem)] lg:min-h-[86vh] flex items-center overflow-hidden bg-[#091722]"
       aria-label="Hero section"
     >
-      {/* Minimal structural hairline grid backdrop */}
+      {/* Subtle geometric structural backdrop */}
       <div
-        className="absolute inset-0 opacity-20"
+        className="absolute inset-0 opacity-20 pointer-events-none"
         aria-hidden="true"
         style={{
           backgroundImage: `linear-gradient(rgba(170, 183, 166, 0.14) 1px, transparent 1px),
@@ -93,19 +93,19 @@ export default function HeroSection() {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 w-full">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          {/* Left: Text */}
+          {/* Left: Hero Content */}
           <div className="space-y-5 sm:space-y-6 min-w-0">
-            {/* Greeting label */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#102330] border border-[#AAB7A6]/20 rounded-full">
+            {/* Greeting pill */}
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#102330]/80 backdrop-blur-md border border-[#AAB7A6]/20 rounded-full">
               <span className="w-2 h-2 rounded-full bg-[#F0EED9] flex-shrink-0" aria-hidden="true" />
               <span className="font-mono text-[11px] sm:text-xs text-[#AAB7A6]">
                 HELLO, WORLD! I&apos;M
               </span>
             </div>
 
-            {/* Main heading */}
+            {/* Full Name Heading */}
             <h1
               ref={headingRef}
               className="text-3xl sm:text-5xl lg:text-6xl font-bold text-[#F0EED9] leading-tight break-words"
@@ -122,7 +122,7 @@ export default function HeroSection() {
               {profile.identity}
             </p>
 
-            {/* Description */}
+            {/* Bio */}
             <p
               ref={descRef}
               className="text-[#AAB7A6] text-base sm:text-lg leading-relaxed max-w-lg"
@@ -130,61 +130,52 @@ export default function HeroSection() {
               {profile.bio}
             </p>
 
-            {/* Buttons: Primary actions + Social row */}
+            {/* Liquid Glass Interactive Buttons + Socials */}
             <div ref={btnsRef} className="space-y-3 pt-1">
               <div className="flex flex-wrap gap-2.5 sm:gap-3">
-                <Link
-                  href="/projects"
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722]"
-                >
-                  Explore My Projects
-                  <ArrowRight size={15} />
-                </Link>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-transparent text-[#F0EED9] border border-[#AAB7A6]/40 rounded-lg hover:bg-[#142A38] hover:border-[#F0EED9] transition-colors font-medium text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722]"
-                >
+                <LiquidGlassButton href="/projects" variant="primary" size="lg">
+                  <span>Explore My Projects</span>
+                  <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                </LiquidGlassButton>
+                <LiquidGlassButton href="/about" variant="secondary" size="lg">
                   About Me
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-transparent text-[#AAB7A6] border border-[#AAB7A6]/20 rounded-lg hover:text-[#F0EED9] hover:bg-[#142A38] transition-colors font-medium text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722]"
-                >
+                </LiquidGlassButton>
+                <LiquidGlassButton href="/contact" variant="glass" size="lg">
                   Contact Me
-                </Link>
+                </LiquidGlassButton>
               </div>
 
               <div className="flex flex-wrap gap-2.5">
-                <a
+                <LiquidGlassButton
                   href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#102330] text-[#AAB7A6] border border-[#AAB7A6]/20 rounded-lg hover:text-[#F0EED9] hover:border-[#F0EED9]/40 transition-colors font-medium text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
-                  aria-label="View GitHub profile (opens in new tab)"
+                  external
+                  variant="glass"
+                  size="sm"
+                  ariaLabel="View GitHub profile (opens in new tab)"
                 >
-                  <Github size={15} />
-                  GitHub
-                </a>
-                <a
+                  <Github size={15} className="transition-transform duration-200 group-hover:-translate-y-0.5" />
+                  <span>GitHub</span>
+                </LiquidGlassButton>
+                <LiquidGlassButton
                   href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#102330] text-[#AAB7A6] border border-[#AAB7A6]/20 rounded-lg hover:text-[#F0EED9] hover:border-[#F0EED9]/40 transition-colors font-medium text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
-                  aria-label="View LinkedIn profile (opens in new tab)"
+                  external
+                  variant="glass"
+                  size="sm"
+                  ariaLabel="View LinkedIn profile (opens in new tab)"
                 >
-                  <Linkedin size={15} />
-                  LinkedIn
-                </a>
-                <a
+                  <Linkedin size={15} className="transition-transform duration-200 group-hover:-translate-y-0.5" />
+                  <span>LinkedIn</span>
+                </LiquidGlassButton>
+                <LiquidGlassButton
                   href={profile.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#102330] text-[#AAB7A6] border border-[#AAB7A6]/20 rounded-lg hover:text-[#F0EED9] hover:border-[#F0EED9]/40 transition-colors font-medium text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
-                  aria-label="View Facebook profile (opens in new tab)"
+                  external
+                  variant="glass"
+                  size="sm"
+                  ariaLabel="View Facebook profile (opens in new tab)"
                 >
-                  <Facebook size={15} />
-                  Facebook
-                </a>
+                  <Facebook size={15} className="transition-transform duration-200 group-hover:-translate-y-0.5" />
+                  <span>Facebook</span>
+                </LiquidGlassButton>
               </div>
             </div>
 
@@ -196,24 +187,25 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right / Mobile Stacked: Terminal */}
+          {/* Right / Mobile Stacked: Typing Terminal */}
           <div ref={termRef} className="min-w-0">
             <TerminalWindow
               lines={terminalLines}
-              title="bash — utso@portfolio"
+              title="bash — mu@portfolio"
               showCursor
+              animateTyping
             />
           </div>
         </div>
       </div>
 
-      {/* Scroll indicator (desktop only to prevent mobile overlap) */}
+      {/* Scroll indicator (desktop only) */}
       <div
         className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 animate-bounce"
         aria-hidden="true"
       >
         <span className="text-[#AAB7A6] text-xs font-mono">scroll</span>
-        <div className="w-px h-6 bg-[#AAB7A6]/50" />
+        <div className="w-px h-6 bg-[#AAB7A6]/45" />
       </div>
     </section>
   );

@@ -122,13 +122,13 @@ export default function ContactPage() {
               <h2 className="text-base font-semibold text-[#F0EED9] mb-4">
                 Connect Directly
               </h2>
-              <ul className="space-y-3">
+              <ul className="space-y-1.5">
                 <li>
                   <a
                     href={`mailto:${profile.email}`}
-                    className="flex items-center gap-3 text-sm text-[#AAB7A6] hover:text-[#F0EED9] transition-colors p-2 rounded-lg hover:bg-[#102330]"
+                    className="min-h-[44px] flex items-center gap-3 text-sm text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors p-2 rounded-lg hover:bg-[#102330] active:bg-[#102330]"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9]">
+                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9] flex-shrink-0">
                       <Mail size={16} />
                     </div>
                     <div className="min-w-0">
@@ -140,9 +140,9 @@ export default function ContactPage() {
                 <li>
                   <a
                     href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-                    className="flex items-center gap-3 text-sm text-[#AAB7A6] hover:text-[#F0EED9] transition-colors p-2 rounded-lg hover:bg-[#102330]"
+                    className="min-h-[44px] flex items-center gap-3 text-sm text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors p-2 rounded-lg hover:bg-[#102330] active:bg-[#102330]"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9]">
+                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9] flex-shrink-0">
                       <Phone size={16} />
                     </div>
                     <div>
@@ -152,8 +152,8 @@ export default function ContactPage() {
                   </a>
                 </li>
                 <li>
-                  <div className="flex items-center gap-3 text-sm text-[#AAB7A6] p-2 rounded-lg">
-                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9]">
+                  <div className="min-h-[44px] flex items-center gap-3 text-sm text-[#AAB7A6] p-2 rounded-lg">
+                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9] flex-shrink-0">
                       <MapPin size={16} />
                     </div>
                     <div>
@@ -167,9 +167,9 @@ export default function ContactPage() {
                     href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-[#AAB7A6] hover:text-[#F0EED9] transition-colors p-2 rounded-lg hover:bg-[#102330]"
+                    className="min-h-[44px] flex items-center gap-3 text-sm text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors p-2 rounded-lg hover:bg-[#102330] active:bg-[#102330]"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9]">
+                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9] flex-shrink-0">
                       <Github size={16} />
                     </div>
                     <div>
@@ -183,9 +183,9 @@ export default function ContactPage() {
                     href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-[#AAB7A6] hover:text-[#F0EED9] transition-colors p-2 rounded-lg hover:bg-[#102330]"
+                    className="min-h-[44px] flex items-center gap-3 text-sm text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors p-2 rounded-lg hover:bg-[#102330] active:bg-[#102330]"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9]">
+                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9] flex-shrink-0">
                       <Linkedin size={16} />
                     </div>
                     <div>
@@ -199,9 +199,9 @@ export default function ContactPage() {
                     href={profile.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-[#AAB7A6] hover:text-[#F0EED9] transition-colors p-2 rounded-lg hover:bg-[#102330]"
+                    className="min-h-[44px] flex items-center gap-3 text-sm text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors p-2 rounded-lg hover:bg-[#102330] active:bg-[#102330]"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9]">
+                    <div className="w-8 h-8 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center text-[#F0EED9] flex-shrink-0">
                       <Facebook size={16} />
                     </div>
                     <div>
@@ -242,12 +242,13 @@ export default function ContactPage() {
                 <input
                   type="text"
                   id="fullName"
+                  autoComplete="name"
                   value={formData.fullName}
                   onChange={(e) =>
                     setFormData({ ...formData, fullName: e.target.value })
                   }
                   placeholder="e.g. Jane Doe"
-                  className={`w-full bg-[#102330] border rounded-lg px-4 py-2.5 text-sm text-[#F0EED9] placeholder-[#AAB7A6]/50 focus:outline-none transition-colors ${
+                  className={`w-full min-h-[44px] bg-[#102330] border rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#F0EED9] placeholder-[#AAB7A6]/50 focus:outline-none transition-colors ${
                     errors.fullName
                       ? "border-red-400 focus:border-red-400"
                       : "border-[#AAB7A6]/20 focus:border-[#F0EED9]"
@@ -272,13 +273,15 @@ export default function ContactPage() {
                 </label>
                 <input
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   id="email"
                   value={formData.email}
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="e.g. jane@example.com"
-                  className={`w-full bg-[#102330] border rounded-lg px-4 py-2.5 text-sm text-[#F0EED9] placeholder-[#AAB7A6]/50 focus:outline-none transition-colors ${
+                  className={`w-full min-h-[44px] bg-[#102330] border rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#F0EED9] placeholder-[#AAB7A6]/50 focus:outline-none transition-colors ${
                     errors.email
                       ? "border-red-400 focus:border-red-400"
                       : "border-[#AAB7A6]/20 focus:border-[#F0EED9]"
@@ -309,7 +312,7 @@ export default function ContactPage() {
                     setFormData({ ...formData, subject: e.target.value })
                   }
                   placeholder="e.g. Project inquiry / Hello"
-                  className={`w-full bg-[#102330] border rounded-lg px-4 py-2.5 text-sm text-[#F0EED9] placeholder-[#AAB7A6]/50 focus:outline-none transition-colors ${
+                  className={`w-full min-h-[44px] bg-[#102330] border rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#F0EED9] placeholder-[#AAB7A6]/50 focus:outline-none transition-colors ${
                     errors.subject
                       ? "border-red-400 focus:border-red-400"
                       : "border-[#AAB7A6]/20 focus:border-[#F0EED9]"
@@ -340,7 +343,7 @@ export default function ContactPage() {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Write your message here..."
-                  className={`w-full bg-[#102330] border rounded-lg px-4 py-2.5 text-sm text-[#F0EED9] placeholder-[#AAB7A6]/50 focus:outline-none transition-colors resize-y ${
+                  className={`w-full bg-[#102330] border rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#F0EED9] placeholder-[#AAB7A6]/50 focus:outline-none transition-colors resize-y ${
                     errors.message
                       ? "border-red-400 focus:border-red-400"
                       : "border-[#AAB7A6]/20 focus:border-[#F0EED9]"
@@ -382,7 +385,7 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-all font-semibold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="group liquid-btn min-h-[48px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#E2DFC8] active:bg-[#E2DFC8] transition-all font-semibold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] disabled:opacity-50 disabled:cursor-not-allowed shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
               >
                 {isSubmitting ? (
                   <>

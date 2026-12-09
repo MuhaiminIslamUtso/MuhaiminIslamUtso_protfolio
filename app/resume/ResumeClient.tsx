@@ -87,7 +87,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 no-print">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-[#AAB7A6] hover:text-[#F0EED9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] rounded"
+          className="min-h-[44px] inline-flex items-center gap-2 text-sm text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] rounded-lg"
         >
           <ArrowLeft size={15} />
           Back to Home
@@ -97,10 +97,10 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
           <button
             type="button"
             onClick={() => setViewMode("formatted")}
-            className={`px-3 py-1.5 rounded-md transition-colors ${
+            className={`min-h-[44px] px-3.5 py-2 rounded-md transition-colors ${
               viewMode === "formatted"
                 ? "bg-[#F0EED9] text-[#091722] font-semibold"
-                : "text-[#AAB7A6] hover:text-[#F0EED9]"
+                : "text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9]"
             }`}
           >
             CV View
@@ -108,10 +108,10 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
           <button
             type="button"
             onClick={() => setViewMode("terminal")}
-            className={`px-3 py-1.5 rounded-md transition-colors ${
+            className={`min-h-[44px] px-3.5 py-2 rounded-md transition-colors ${
               viewMode === "terminal"
                 ? "bg-[#F0EED9] text-[#091722] font-semibold"
-                : "text-[#AAB7A6] hover:text-[#F0EED9]"
+                : "text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9]"
             }`}
           >
             Terminal View
@@ -187,7 +187,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
                     href={RESUME_PATH}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
                     aria-label="Open resume PDF in new tab"
                   >
                     <ExternalLink size={14} />
@@ -196,7 +196,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
                   <a
                     href={RESUME_PATH}
                     download="Muhaimin-Islam-Utso-CV.pdf"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent text-[#F0EED9] border border-[#AAB7A6]/40 rounded-lg hover:bg-[#142A38] transition-colors font-medium text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-transparent text-[#F0EED9] border border-[#AAB7A6]/40 rounded-xl hover:bg-[#142A38] active:bg-[#142A38] transition-colors font-medium text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
                     aria-label="Download resume PDF"
                   >
                     <Download size={14} />
@@ -207,14 +207,14 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+                className="liquid-btn min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#E2DFC8] active:bg-[#E2DFC8] transition-colors font-semibold text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
               >
                 <Printer size={14} />
                 Print / Save PDF
               </button>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent text-[#F0EED9] border border-[#AAB7A6]/40 rounded-lg hover:bg-[#142A38] transition-colors font-medium text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+                className="liquid-btn min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#142A38]/60 text-[#F0EED9] border border-[#AAB7A6]/35 rounded-xl hover:border-[#F0EED9] active:border-[#F0EED9] transition-colors font-medium text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
               >
                 <Mail size={14} />
                 Contact
@@ -222,7 +222,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
               <button
                 onClick={handleCopyProfile}
                 type="button"
-                className="inline-flex items-center justify-center gap-2 px-3 py-2 bg-[#091722] text-[#F0EED9] border border-[#AAB7A6]/25 hover:border-[#F0EED9]/50 rounded-lg transition-colors font-mono text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+                className="liquid-btn min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 bg-[#091722]/80 text-[#F0EED9] border border-[#AAB7A6]/25 hover:border-[#F0EED9]/50 active:border-[#F0EED9]/50 rounded-xl transition-colors font-mono text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
                 title="Copy profile summary to clipboard"
                 aria-label="Copy profile summary"
               >
@@ -380,7 +380,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
                     href={ciscoCert.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-mono text-xs font-semibold"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] transition-colors font-mono text-xs font-semibold"
                   >
                     <Award size={13} />
                     View Credential
@@ -472,10 +472,10 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
                       key={tab}
                       type="button"
                       onClick={() => setActiveTab(tab)}
-                      className={`px-2.5 py-1 rounded transition-colors ${
+                      className={`min-h-[44px] px-3 py-2 rounded-lg transition-colors ${
                         activeTab === tab
                           ? "bg-[#F0EED9] text-[#091722] font-semibold"
-                          : "text-[#AAB7A6] hover:text-[#F0EED9] hover:bg-[#142A38]"
+                          : "text-[#AAB7A6] hover:text-[#F0EED9] hover:bg-[#142A38] active:text-[#F0EED9] active:bg-[#142A38]"
                       }`}
                     >
                       {tab === "manifest"
@@ -618,7 +618,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#AAB7A6] hover:text-[#F0EED9] transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-2 text-xs font-mono text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors"
             >
               <Github size={14} />
               <span>GitHub</span>
@@ -627,7 +627,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#AAB7A6] hover:text-[#F0EED9] transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-2 text-xs font-mono text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors"
             >
               <Linkedin size={14} />
               <span>LinkedIn</span>
@@ -636,14 +636,14 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
               href={profile.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#AAB7A6] hover:text-[#F0EED9] transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-2 text-xs font-mono text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors"
             >
               <Facebook size={14} />
               <span>Facebook</span>
             </a>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F0EED9] hover:text-[#AAB7A6] transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-2 text-xs font-mono text-[#F0EED9] hover:text-[#AAB7A6] active:text-[#AAB7A6] transition-colors"
             >
               <FolderGit2 size={13} />
               <span>Projects</span>

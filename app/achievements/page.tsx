@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import MainLayout from "@/app/components/layout/MainLayout";
 import { certifications } from "@/app/data/certifications";
 import { Award, ExternalLink, Calendar, ShieldCheck, CheckCircle2 } from "lucide-react";
+import LiquidGlassSurface from "@/app/components/common/LiquidGlassSurface";
+import LiquidGlassButton from "@/app/components/common/LiquidGlassButton";
+import ScrollReveal from "@/app/components/common/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Certifications & Achievements",
@@ -34,80 +37,83 @@ export default function AchievementsPage() {
           </h2>
 
           {certifications.map((cert) => (
-            <article
-              key={cert.id}
-              className="relative bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 sm:p-8 hover:border-[#F0EED9]/45 transition-colors"
-            >
-              <div
-                className="absolute top-0 left-0 bottom-0 w-1 bg-[#F0EED9] rounded-l-xl"
-                aria-hidden="true"
-              />
+            <ScrollReveal key={cert.id}>
+              <LiquidGlassSurface
+                as="article"
+                className="relative rounded-2xl p-6 sm:p-8"
+              >
+                <div
+                  className="absolute top-0 left-0 bottom-0 w-1 bg-[#F0EED9] rounded-l-2xl"
+                  aria-hidden="true"
+                />
 
-              <div className="pl-3 sm:pl-4">
-                {/* Top row: badge + date */}
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1 rounded-md bg-[#F0EED9] text-[#091722] font-semibold">
-                    <ShieldCheck size={13} />
-                    Verified Credential
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#AAB7A6]">
-                    <Calendar size={13} className="text-[#F0EED9]" />
-                    {cert.issuedDate}
-                  </span>
-                </div>
-
-                {/* Title & Issuer */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center flex-shrink-0 text-[#F0EED9]">
-                      <Award size={22} />
-                    </div>
-                    <div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-[#F0EED9]">
-                        {cert.program} — {cert.title}
-                      </h3>
-                      <p className="text-sm font-medium text-[#AAB7A6] mt-1">
-                        Issued by {cert.issuer}
-                      </p>
-                    </div>
+                <div className="pl-3 sm:pl-4">
+                  {/* Top row: badge + date */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1 rounded-md bg-[#F0EED9] text-[#091722] font-semibold">
+                      <ShieldCheck size={13} />
+                      Verified Credential
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#AAB7A6]">
+                      <Calendar size={13} className="text-[#F0EED9]" />
+                      {cert.issuedDate}
+                    </span>
                   </div>
 
-                  <a
-                    href={cert.credentialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
-                    aria-label={`View ${cert.title} credential in Google Drive (opens in new tab)`}
-                  >
-                    <ExternalLink size={14} />
-                    View Credential
-                  </a>
-                </div>
+                  {/* Title & Issuer */}
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+                    <div className="flex items-start gap-4 min-w-0">
+                      <div className="w-12 h-12 rounded-xl bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center flex-shrink-0 text-[#F0EED9]">
+                        <Award size={22} />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-xl sm:text-2xl font-bold text-[#F0EED9]">
+                          {cert.program} — {cert.title}
+                        </h3>
+                        <p className="text-sm font-medium text-[#AAB7A6] mt-1">
+                          Issued by {cert.issuer}
+                        </p>
+                      </div>
+                    </div>
 
-                {/* Description */}
-                <p className="text-sm text-[#AAB7A6] leading-relaxed mb-5">
-                  {cert.description}
-                </p>
+                    <LiquidGlassButton
+                      href={cert.credentialUrl}
+                      external
+                      variant="primary"
+                      size="md"
+                      className="w-full sm:w-auto flex-shrink-0"
+                      ariaLabel={`View ${cert.title} credential in Google Drive (opens in new tab)`}
+                    >
+                      <ExternalLink size={14} />
+                      <span>View Credential</span>
+                    </LiquidGlassButton>
+                  </div>
 
-                {/* Topics Covered */}
-                <div className="pt-4 border-t border-[#AAB7A6]/20">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#AAB7A6] mb-3">
-                    Core Areas Covered
+                  {/* Description */}
+                  <p className="text-sm text-[#AAB7A6] leading-relaxed mb-5">
+                    {cert.description}
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    {cert.topics.map((topic) => (
-                      <span
-                        key={topic}
-                        className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F0EED9] bg-[#102330] border border-[#AAB7A6]/20 px-2.5 py-1 rounded-md"
-                      >
-                        <CheckCircle2 size={12} className="text-[#AAB7A6]" />
-                        {topic}
-                      </span>
-                    ))}
+
+                  {/* Topics Covered */}
+                  <div className="pt-4 border-t border-[#AAB7A6]/20">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#AAB7A6] mb-3">
+                      Core Areas Covered
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {cert.topics.map((topic) => (
+                        <span
+                          key={topic}
+                          className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F0EED9] bg-[#102330] border border-[#AAB7A6]/20 px-2.5 py-1 rounded-md"
+                        >
+                          <CheckCircle2 size={12} className="text-[#AAB7A6]" />
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
+              </LiquidGlassSurface>
+            </ScrollReveal>
           ))}
         </section>
 

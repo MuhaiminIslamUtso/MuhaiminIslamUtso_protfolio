@@ -2,11 +2,12 @@
 
 /* ─────────────────────────────────────────────────
    Design Tokens – Muhaimin Islam Utso (MU Brand)
-   Primary Palette: #091722 (Deep Navy)
-                    #102330 (Secondary Navy)
-                    #142A38 (Surface Navy)
-                    #F0EED9 (Warm Cream)
-                    #AAB7A6 (Muted Sage)
+   Apple iOS 26 Liquid Glass + Minimal Geometric Identity
+   Palette: #091722 (Deep Navy)
+            #102330 (Secondary Navy)
+            #142A38 (Card Surface Navy)
+            #F0EED9 (Warm Cream)
+            #AAB7A6 (Muted Sage)
    Tailwind v4 @theme block
 ───────────────────────────────────────────────── */
 @theme inline {
@@ -18,7 +19,7 @@
   --color-background:           #091722;
   --color-background-secondary: #102330;
   --color-surface:              #142A38;
-  --color-surface-hover:        #1A3546;
+  --color-surface-hover:        #193445;
   --color-primary:              #F0EED9;
   --color-secondary:            #AAB7A6;
   --color-accent:               #AAB7A6;
@@ -38,6 +39,9 @@
   --color-primary: #F0EED9;
   --color-secondary: #AAB7A6;
   --color-border: rgba(170, 183, 166, 0.20);
+  --lg-surface-backdrop: blur(14px) saturate(130%);
+  --lg-nav-backdrop: blur(20px) saturate(140%);
+  --lg-card-backdrop: blur(16px) saturate(140%);
 }
 
 html {
@@ -87,7 +91,271 @@ body {
 :focus-visible {
   outline: 2px solid #F0EED9;
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
+}
+
+/* ─────────────────────────────────────────────────
+   Apple iOS 26-Inspired Liquid Glass Surfaces
+───────────────────────────────────────────────── */
+.liquid-glass {
+  position: relative;
+  background: rgba(20, 42, 56, 0.56);
+  border: 1px solid rgba(170, 183, 166, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 238, 217, 0.14),
+    inset 0 -1px 0 rgba(9, 23, 34, 0.35),
+    0 10px 30px -14px rgba(3, 10, 16, 0.65);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  -webkit-backdrop-filter: var(--lg-surface-backdrop);
+  backdrop-filter: var(--lg-surface-backdrop);
+}
+
+.liquid-glass-nav {
+  background-color: color-mix(in srgb, var(--color-background) 96%, transparent);
+  border: 1px solid rgba(170, 183, 166, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 238, 217, 0.16),
+    0 12px 32px -12px rgba(4, 11, 18, 0.78);
+  -webkit-backdrop-filter: var(--lg-nav-backdrop);
+  backdrop-filter: var(--lg-nav-backdrop);
+}
+
+/* Pointer-following water-like specular caustic highlight */
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--lg-x, 50%) var(--lg-y, 50%),
+    rgba(240, 238, 217, 0.11),
+    rgba(170, 183, 166, 0.04) 45%,
+    transparent 74%
+  );
+  transition: opacity 260ms ease;
+  z-index: 0;
+}
+
+.liquid-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquid-glass-interactive:hover {
+    transform: translateY(-2px);
+    background: rgba(25, 52, 69, 0.66);
+    border-color: rgba(240, 238, 217, 0.38);
+    box-shadow:
+      inset 0 1px 0 rgba(240, 238, 217, 0.22),
+      inset 0 -1px 0 rgba(9, 23, 34, 0.35),
+      0 16px 36px -14px rgba(3, 10, 16, 0.78);
+  }
+
+  .liquid-glass-interactive:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Tactile tap/press feedback matching desktop hover highlights */
+.liquid-glass-interactive:active {
+  transform: scale(0.985);
+  background: rgba(25, 52, 69, 0.66);
+  border-color: rgba(240, 238, 217, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 238, 217, 0.22),
+    inset 0 -1px 0 rgba(9, 23, 34, 0.35),
+    0 16px 36px -14px rgba(3, 10, 16, 0.78);
+}
+
+/* Liquid Glass Pill & Button Specular Sweep */
+.liquid-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    140px circle at var(--lg-x, 50%) var(--lg-y, 50%),
+    rgba(240, 238, 217, 0.18),
+    transparent 70%
+  );
+  transition: opacity 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquid-btn:hover {
+    transform: translateY(-1.5px);
+  }
+  .liquid-btn:hover::before {
+    opacity: 1;
+  }
+}
+
+.liquid-btn:active {
+  transform: scale(0.975);
+}
+
+@media (hover: none), (pointer: coarse) {
+  :root {
+    --lg-surface-backdrop: blur(10px) saturate(125%);
+    --lg-card-backdrop: blur(10px) saturate(125%);
+  }
+  .liquid-glass::before,
+  .liquid-btn::before {
+    display: none;
+  }
+  .liquid-btn:active {
+    border-color: rgba(240, 238, 217, 0.55);
+    filter: brightness(1.06);
+  }
+}
+
+/* ─────────────────────────────────────────────────
+   Liquid Glass — Project Cards Specification
+   Uses color-mix() from existing CSS colour variables
+   plus neutral white highlights at low opacity.
+───────────────────────────────────────────────── */
+.project-card-glass {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-surface) 64%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 26%, rgba(255, 255, 255, 0.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 color-mix(in srgb, var(--color-background) 45%, transparent),
+    0 10px 28px -12px color-mix(in srgb, var(--color-background) 88%, black);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1.28, 0.36, 1),
+    border-color 260ms ease,
+    background-color 260ms ease,
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  -webkit-backdrop-filter: var(--lg-card-backdrop);
+  backdrop-filter: var(--lg-card-backdrop);
+}
+
+/* Cursor-following spotlight layer driven by rAF CSS vars (--spotlight-x / --spotlight-y) */
+.project-card-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgba(255, 255, 255, 0.12),
+    color-mix(in srgb, var(--color-primary) 5%, transparent) 42%,
+    transparent 72%
+  );
+  transition: opacity 240ms ease;
+  z-index: 0;
+}
+
+/* Single diagonal shine sweep layer */
+.project-card-glass::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -75%;
+  width: 55%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 85%
+  );
+  transform: translateX(-100%) skewX(-18deg);
+  opacity: 0;
+  z-index: 0;
+}
+
+.project-card-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card-glass:hover {
+    transform: translateY(-6px) scale(1.02);
+    background: color-mix(in srgb, var(--color-surface) 74%, transparent);
+    border-color: color-mix(in srgb, var(--color-primary) 42%, rgba(255, 255, 255, 0.28));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -1px 0 color-mix(in srgb, var(--color-background) 45%, transparent),
+      0 22px 44px -14px color-mix(in srgb, var(--color-background) 92%, black);
+  }
+
+  .project-card-glass:hover::before {
+    opacity: 1;
+  }
+
+  .project-card-glass:hover::after {
+    animation: projectCardShineSweep 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@keyframes projectCardShineSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%) skewX(-18deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(340%) skewX(-18deg);
+  }
+}
+
+/* Touch devices: show the same glass highlight on tap without cursor spotlight */
+@media (hover: none), (pointer: coarse) {
+  .project-card-glass::before,
+  .project-card-glass::after {
+    display: none;
+  }
+  .project-card-glass:active {
+    transform: scale(0.98);
+    background: color-mix(in srgb, var(--color-surface) 74%, transparent);
+    border-color: color-mix(in srgb, var(--color-primary) 42%, rgba(255, 255, 255, 0.28));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -1px 0 color-mix(in srgb, var(--color-background) 45%, transparent),
+      0 22px 44px -14px color-mix(in srgb, var(--color-background) 92%, black);
+    transition-duration: 140ms;
+  }
+}
+
+/* ─────────────────────────────────────────────────
+   Anchor & Section Scroll Clearance Below Navbar
+───────────────────────────────────────────────── */
+section[id],
+h1[id],
+h2[id],
+h3[id],
+article[id],
+[id] {
+  scroll-margin-top: 6rem;
 }
 
 /* ─────────────────────────────────────────────────
@@ -200,6 +468,23 @@ body {
 }
 
 /* ─────────────────────────────────────────────────
+   Scroll Reveal Transitions (GPU Composited)
+───────────────────────────────────────────────── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ─────────────────────────────────────────────────
    Reduced motion
 ───────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -217,9 +502,17 @@ body {
   .mu-loader-piece-m,
   .mu-loader-piece-pillar,
   .mu-loader-piece-u,
-  .mu-loader-brand {
+  .mu-loader-brand,
+  .scroll-reveal,
+  .project-card-glass,
+  .project-card-glass:hover,
+  .project-card-glass:active {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .project-card-glass::before,
+  .project-card-glass::after {
+    display: none !important;
   }
   .mu-loader-progress {
     width: 100% !important;
@@ -244,36 +537,10 @@ body {
 }
 
 /* ─────────────────────────────────────────────────
-   Accent text utility (subtle tone without neon gradient)
+   Accent text utility
 ───────────────────────────────────────────────── */
 .gradient-text {
   color: #AAB7A6;
-}
-
-/* ─────────────────────────────────────────────────
-   Card hover surface elevation
-───────────────────────────────────────────────── */
-.card-hover {
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-.card-hover:hover {
-  border-color: rgba(240, 238, 217, 0.45);
-  transform: translateY(-2px);
-}
-
-/* ─────────────────────────────────────────────────
-   Section fade-in (JS drives this with GSAP)
-   Fallback for reduced-motion users
-───────────────────────────────────────────────── */
-.reveal-section {
-  opacity: 0;
-  transform: translateY(20px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal-section {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* ─────────────────────────────────────────────────

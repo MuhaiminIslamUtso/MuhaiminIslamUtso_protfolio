@@ -212,10 +212,10 @@ export default function SnakeGame() {
               key={d}
               onClick={() => handleDifficultySelect(d)}
               disabled={hasStarted && !isGameOver}
-              className={`px-3 py-1 rounded text-xs font-mono uppercase transition-colors ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-mono uppercase transition-colors ${
                 difficulty === d
                   ? "bg-[#F0EED9] text-[#091722] font-bold"
-                  : "bg-[#102330] text-[#AAB7A6] hover:text-[#F0EED9]"
+                  : "bg-[#102330] text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9]"
               } disabled:opacity-50`}
             >
               {d}
@@ -265,7 +265,7 @@ export default function SnakeGame() {
             </p>
             <button
               onClick={handleStart}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
+              className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] transition-colors font-semibold text-sm"
             >
               <Play size={16} />
               Start Game
@@ -282,7 +282,7 @@ export default function SnakeGame() {
             </p>
             <button
               onClick={handleStart}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] transition-colors font-semibold text-sm"
             >
               <RotateCcw size={16} />
               Play Again
@@ -295,7 +295,7 @@ export default function SnakeGame() {
             <h4 className="text-xl font-bold text-[#F0EED9] mb-4">Game Paused</h4>
             <button
               onClick={() => setIsPaused(false)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] transition-colors font-semibold text-sm"
             >
               <Play size={16} />
               Resume
@@ -309,7 +309,7 @@ export default function SnakeGame() {
           {hasStarted && !isGameOver && (
             <button
               onClick={() => setIsPaused((p) => !p)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] rounded-xl text-xs font-mono transition-colors"
             >
               {isPaused ? <Play size={14} /> : <Pause size={14} />}
               {isPaused ? "Resume (P)" : "Pause (P)"}
@@ -318,7 +318,7 @@ export default function SnakeGame() {
           {hasStarted && (
             <button
               onClick={resetGame}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] rounded-xl text-xs font-mono transition-colors"
             >
               <RotateCcw size={14} />
               Restart

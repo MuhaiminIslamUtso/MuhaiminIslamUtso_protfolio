@@ -1,4 +1,6 @@
-import { ButtonHTMLAttributes, forwardRef } from "react";
+"use client";
+
+import { ButtonHTMLAttributes, forwardRef, useRef } from "react";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
@@ -13,19 +15,19 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-[#F0EED9] text-[#091722] hover:bg-[#AAB7A6] active:bg-[#AAB7A6]/90 border border-[#F0EED9]",
+    "bg-[#F0EED9] text-[#091722] hover:bg-[#E2DFC8] border border-[#F0EED9] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]",
   secondary:
-    "bg-transparent text-[#F0EED9] hover:bg-[#142A38] border border-[#AAB7A6]/40 hover:border-[#F0EED9]",
+    "bg-[#142A38]/55 text-[#F0EED9] hover:bg-[#193445]/75 border border-[#AAB7A6]/35 hover:border-[#F0EED9]/70 backdrop-blur-md",
   ghost:
-    "bg-transparent text-[#AAB7A6] hover:text-[#F0EED9] hover:bg-[#142A38] border border-transparent",
+    "bg-transparent text-[#AAB7A6] hover:text-[#F0EED9] hover:bg-[#142A38]/70 border border-transparent",
   danger:
     "bg-red-800 text-[#F0EED9] hover:bg-red-700 border border-red-600",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "px-3 py-1.5 text-sm rounded-md gap-1.5",
-  md: "px-5 py-2.5 text-sm rounded-lg gap-2",
-  lg: "px-6 py-3 text-base rounded-lg gap-2",
+  sm: "px-3 py-1.5 text-sm rounded-lg gap-1.5",
+  md: "px-5 py-2.5 text-sm rounded-xl gap-2",
+  lg: "px-6 py-3 text-base rounded-xl gap-2",
 };
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -39,17 +41,33 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       disabled,
       className = "",
+      onPointerMove,
       ...rest
     },
     ref
   ) => {
     const isDisabled = disabled || loading;
+    const localRef = useRef<HTMLButtonElement | null>(null);
+
+    const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (e.pointerType === "mouse" && localRef.current) {
+        const rect = localRef.current.getBoundingClientRect();
+        localRef.current.style.setProperty("--lg-x", `${e.clientX - rect.left}px`);
+        localRef.current.style.setProperty("--lg-y", `${e.clientY - rect.top}px`);
+      }
+      onPointerMove?.(e);
+    };
 
     return (
       <button
-        ref={ref}
+        ref={(node) => {
+          localRef.current = node;
+          if (typeof ref === "function") ref(node);
+          else if (ref) ref.current = node;
+        }}
         disabled={isDisabled}
-        className={`inline-flex items-center justify-center font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+        onPointerMove={handlePointerMove}
+        className={`group liquid-btn inline-flex items-center justify-center font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091722] disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
         {...rest}
       >
         {loading && (

@@ -77,7 +77,7 @@ export default function ProjectsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search projects or technologies..."
-                className="w-full bg-[#102330] border border-[#AAB7A6]/20 rounded-lg pl-10 pr-4 py-2.5 text-sm text-[#F0EED9] placeholder-[#AAB7A6]/60 focus:outline-none focus:border-[#F0EED9] transition-colors"
+                className="w-full min-h-[44px] bg-[#102330] border border-[#AAB7A6]/20 rounded-lg pl-10 pr-4 py-2.5 text-base sm:text-sm text-[#F0EED9] placeholder-[#AAB7A6]/60 focus:outline-none focus:border-[#F0EED9] transition-colors"
                 aria-label="Search projects by name or technology"
               />
             </div>
@@ -87,7 +87,7 @@ export default function ProjectsPage() {
               <select
                 value={selectedTech}
                 onChange={(e) => setSelectedTech(e.target.value)}
-                className="w-full bg-[#102330] border border-[#AAB7A6]/20 rounded-lg px-4 py-2.5 text-sm text-[#F0EED9] focus:outline-none focus:border-[#F0EED9] transition-colors appearance-none cursor-pointer"
+                className="w-full min-h-[44px] bg-[#102330] border border-[#AAB7A6]/20 rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#F0EED9] focus:outline-none focus:border-[#F0EED9] transition-colors appearance-none cursor-pointer"
                 aria-label="Filter by technology"
               >
                 <option value="ALL">All Technologies</option>
@@ -108,7 +108,7 @@ export default function ProjectsPage() {
               <select
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
-                className="w-full bg-[#102330] border border-[#AAB7A6]/20 rounded-lg px-4 py-2.5 text-sm text-[#F0EED9] focus:outline-none focus:border-[#F0EED9] transition-colors appearance-none cursor-pointer"
+                className="w-full min-h-[44px] bg-[#102330] border border-[#AAB7A6]/20 rounded-lg px-4 py-2.5 text-base sm:text-sm text-[#F0EED9] focus:outline-none focus:border-[#F0EED9] transition-colors appearance-none cursor-pointer"
                 aria-label="Filter by status"
               >
                 <option value="ALL">All Project Statuses</option>
@@ -125,13 +125,13 @@ export default function ProjectsPage() {
 
           {/* Active filter count & Reset */}
           {hasActiveFilters && (
-            <div className="flex items-center justify-between pt-2 border-t border-[#AAB7A6]/20">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#AAB7A6]/20">
               <span className="text-xs font-mono text-[#AAB7A6]">
                 Showing {filteredProjects.length} of {projects.length} projects
               </span>
               <button
                 onClick={handleResetFilters}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F0EED9] hover:text-[#AAB7A6] transition-colors"
+                className="min-h-[44px] px-3 inline-flex items-center gap-1.5 text-xs font-mono text-[#F0EED9] hover:text-[#AAB7A6] active:text-[#AAB7A6] active:scale-[0.98] transition-all rounded-lg"
               >
                 <RotateCcw size={12} />
                 Reset Filters
@@ -158,7 +158,7 @@ export default function ProjectsPage() {
             </p>
             <button
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors text-sm font-semibold"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] active:scale-[0.98] transition-all text-sm font-semibold"
             >
               <RotateCcw size={14} />
               Reset All Filters

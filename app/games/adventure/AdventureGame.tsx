@@ -391,7 +391,7 @@ export default function AdventureGame() {
             </p>
             <button
               onClick={handleRestart}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
             >
               <RotateCcw size={16} />
               Try Again
@@ -410,7 +410,7 @@ export default function AdventureGame() {
             </p>
             <button
               onClick={handleRestart}
-              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
             >
               <RotateCcw size={16} />
               Play Again
@@ -423,7 +423,7 @@ export default function AdventureGame() {
             <h4 className="text-lg sm:text-xl font-bold text-[#F0EED9] mb-4">Game Paused</h4>
             <button
               onClick={togglePause}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
+              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
             >
               <Play size={16} />
               Resume
@@ -436,14 +436,14 @@ export default function AdventureGame() {
         <div className="flex items-center justify-center gap-3">
           <button
             onClick={togglePause}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] rounded-xl text-xs font-mono transition-colors"
           >
             {isPaused ? <Play size={12} /> : <Pause size={12} />}
             {isPaused ? "Resume" : "Pause"}
           </button>
           <button
             onClick={handleRestart}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] rounded-lg text-xs font-mono transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] rounded-xl text-xs font-mono transition-colors"
           >
             <RotateCcw size={12} />
             Restart
@@ -459,20 +459,26 @@ export default function AdventureGame() {
           <div className="flex items-center justify-between max-w-xs mx-auto">
             <div className="flex gap-2">
               <button
-                onTouchStart={() => (virtualControlsRef.current.left = true)}
-                onTouchEnd={() => (virtualControlsRef.current.left = false)}
-                onMouseDown={() => (virtualControlsRef.current.left = true)}
-                onMouseUp={() => (virtualControlsRef.current.left = false)}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  virtualControlsRef.current.left = true;
+                }}
+                onPointerUp={() => (virtualControlsRef.current.left = false)}
+                onPointerCancel={() => (virtualControlsRef.current.left = false)}
+                onPointerLeave={() => (virtualControlsRef.current.left = false)}
                 aria-label="Move Left"
                 className="w-12 h-12 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9] touch-none select-none"
               >
                 <ArrowLeft size={20} />
               </button>
               <button
-                onTouchStart={() => (virtualControlsRef.current.right = true)}
-                onTouchEnd={() => (virtualControlsRef.current.right = false)}
-                onMouseDown={() => (virtualControlsRef.current.right = true)}
-                onMouseUp={() => (virtualControlsRef.current.right = false)}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  virtualControlsRef.current.right = true;
+                }}
+                onPointerUp={() => (virtualControlsRef.current.right = false)}
+                onPointerCancel={() => (virtualControlsRef.current.right = false)}
+                onPointerLeave={() => (virtualControlsRef.current.right = false)}
                 aria-label="Move Right"
                 className="w-12 h-12 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9] touch-none select-none"
               >
@@ -481,10 +487,13 @@ export default function AdventureGame() {
             </div>
 
             <button
-              onTouchStart={() => (virtualControlsRef.current.jump = true)}
-              onTouchEnd={() => (virtualControlsRef.current.jump = false)}
-              onMouseDown={() => (virtualControlsRef.current.jump = true)}
-              onMouseUp={() => (virtualControlsRef.current.jump = false)}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                virtualControlsRef.current.jump = true;
+              }}
+              onPointerUp={() => (virtualControlsRef.current.jump = false)}
+              onPointerCancel={() => (virtualControlsRef.current.jump = false)}
+              onPointerLeave={() => (virtualControlsRef.current.jump = false)}
               aria-label="Jump"
               className="w-16 h-12 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/35 rounded-xl flex items-center justify-center text-[#F0EED9] font-bold text-xs font-mono touch-none select-none"
             >

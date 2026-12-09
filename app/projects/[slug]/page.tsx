@@ -41,7 +41,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
         {/* Back Link */}
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-sm text-[#AAB7A6] hover:text-[#F0EED9] transition-colors mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] rounded"
+          className="min-h-[44px] inline-flex items-center gap-2 text-sm text-[#AAB7A6] hover:text-[#F0EED9] active:text-[#F0EED9] transition-colors mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] rounded-lg"
         >
           <ArrowLeft size={16} />
           Back to all projects
@@ -90,7 +90,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
                 href={project.repositoryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-xl hover:bg-[#AAB7A6] active:bg-[#AAB7A6] active:scale-[0.98] transition-all text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
               >
                 <Github size={16} />
                 View Repository
@@ -101,7 +101,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-transparent text-[#F0EED9] border border-[#AAB7A6]/40 rounded-lg hover:bg-[#102330] transition-colors text-sm font-medium"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-transparent text-[#F0EED9] border border-[#AAB7A6]/40 rounded-xl hover:bg-[#102330] active:bg-[#102330] active:scale-[0.98] transition-all text-sm font-medium"
               >
                 <ExternalLink size={16} />
                 Live Demo
