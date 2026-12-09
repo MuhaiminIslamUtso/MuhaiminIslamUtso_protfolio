@@ -353,7 +353,7 @@ export default function AdventureGame() {
   };
 
   return (
-    <div className="flex flex-col items-center max-w-3xl mx-auto w-full bg-[#142A38] border border-[#AAB7A6]/20 rounded-2xl p-6">
+    <div className="flex flex-col items-center max-w-3xl mx-auto w-full bg-[#142A38] border border-[#AAB7A6]/20 rounded-2xl p-4 sm:p-6">
       <div className="w-full flex flex-wrap items-center justify-between gap-4 mb-4">
         <div>
           <h3 className="text-xl font-bold text-[#F0EED9]">Platform Adventure</h3>
@@ -379,19 +379,19 @@ export default function AdventureGame() {
         </div>
       </div>
 
-      <div className="relative w-full aspect-[16/9] max-w-[640px] bg-[#091722] border border-[#AAB7A6]/25 rounded-xl overflow-hidden shadow-inner">
+      <div className="relative w-full min-h-[220px] sm:min-h-0 aspect-[16/9] max-w-[640px] bg-[#091722] border border-[#AAB7A6]/25 rounded-xl overflow-hidden shadow-inner flex items-center justify-center">
         <div ref={containerRef} className="w-full h-full phaser-container" />
 
         {isGameOver && (
-          <div className="absolute inset-0 bg-[#091722]/90 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
-            <h4 className="text-2xl font-bold text-red-400 mb-2">Game Over!</h4>
-            <p className="text-sm text-[#F0EED9] mb-1">Score: {score}</p>
-            <p className="text-xs text-[#AAB7A6] mb-6">
+          <div className="absolute inset-0 bg-[#091722]/90 flex flex-col items-center justify-center p-4 sm:p-6 text-center backdrop-blur-xs">
+            <h4 className="text-xl sm:text-2xl font-bold text-red-400 mb-1.5">Game Over!</h4>
+            <p className="text-xs sm:text-sm text-[#F0EED9] mb-1">Score: {score}</p>
+            <p className="text-xs text-[#AAB7A6] mb-4 sm:mb-6">
               You lost all your lives. Try again to reach Project City!
             </p>
             <button
               onClick={handleRestart}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
             >
               <RotateCcw size={16} />
               Try Again
@@ -400,17 +400,17 @@ export default function AdventureGame() {
         )}
 
         {isVictory && (
-          <div className="absolute inset-0 bg-[#091722]/90 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
-            <h4 className="text-3xl font-bold text-[#F0EED9] mb-2">Victory! 🏆</h4>
-            <p className="text-base text-[#F0EED9] mb-1">
+          <div className="absolute inset-0 bg-[#091722]/90 flex flex-col items-center justify-center p-4 sm:p-6 text-center backdrop-blur-xs">
+            <h4 className="text-xl sm:text-3xl font-bold text-[#F0EED9] mb-1.5">Victory! 🏆</h4>
+            <p className="text-xs sm:text-base text-[#F0EED9] mb-1">
               You completed all 3 levels with {score} points!
             </p>
-            <p className="text-xs text-[#AAB7A6] mb-6">
+            <p className="text-xs text-[#AAB7A6] mb-4 sm:mb-6">
               Welcome to Project City — portfolio unlocked!
             </p>
             <button
               onClick={handleRestart}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
+              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
             >
               <RotateCcw size={16} />
               Play Again
@@ -419,11 +419,11 @@ export default function AdventureGame() {
         )}
 
         {isPaused && !isGameOver && !isVictory && (
-          <div className="absolute inset-0 bg-[#091722]/85 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
-            <h4 className="text-xl font-bold text-[#F0EED9] mb-4">Game Paused</h4>
+          <div className="absolute inset-0 bg-[#091722]/85 flex flex-col items-center justify-center p-4 sm:p-6 text-center backdrop-blur-xs">
+            <h4 className="text-lg sm:text-xl font-bold text-[#F0EED9] mb-4">Game Paused</h4>
             <button
               onClick={togglePause}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
             >
               <Play size={16} />
               Resume
@@ -450,12 +450,12 @@ export default function AdventureGame() {
           </button>
         </div>
 
-        <p className="hidden sm:block text-center text-xs font-mono text-[#AAB7A6]">
+        <p className="hidden lg:block text-center text-xs font-mono text-[#AAB7A6]">
           Controls: <span className="text-[#F0EED9]">Left / Right Arrows</span> to move,{" "}
           <span className="text-[#F0EED9]">Space or Up</span> to jump.
         </p>
 
-        <div className="block sm:hidden pt-2">
+        <div className="block lg:hidden pt-2">
           <div className="flex items-center justify-between max-w-xs mx-auto">
             <div className="flex gap-2">
               <button
@@ -464,7 +464,7 @@ export default function AdventureGame() {
                 onMouseDown={() => (virtualControlsRef.current.left = true)}
                 onMouseUp={() => (virtualControlsRef.current.left = false)}
                 aria-label="Move Left"
-                className="w-12 h-12 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9]"
+                className="w-12 h-12 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9] touch-none select-none"
               >
                 <ArrowLeft size={20} />
               </button>
@@ -474,7 +474,7 @@ export default function AdventureGame() {
                 onMouseDown={() => (virtualControlsRef.current.right = true)}
                 onMouseUp={() => (virtualControlsRef.current.right = false)}
                 aria-label="Move Right"
-                className="w-12 h-12 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9]"
+                className="w-12 h-12 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9] touch-none select-none"
               >
                 <ArrowRight size={20} />
               </button>
@@ -486,7 +486,7 @@ export default function AdventureGame() {
               onMouseDown={() => (virtualControlsRef.current.jump = true)}
               onMouseUp={() => (virtualControlsRef.current.jump = false)}
               aria-label="Jump"
-              className="w-16 h-12 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/35 rounded-xl flex items-center justify-center text-[#F0EED9] font-bold text-xs font-mono"
+              className="w-16 h-12 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/35 rounded-xl flex items-center justify-center text-[#F0EED9] font-bold text-xs font-mono touch-none select-none"
             >
               JUMP
             </button>

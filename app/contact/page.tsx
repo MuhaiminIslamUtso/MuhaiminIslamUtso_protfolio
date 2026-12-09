@@ -100,24 +100,24 @@ export default function ContactPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-10 sm:mb-12">
           <p className="font-mono text-[#AAB7A6] text-xs uppercase tracking-widest mb-3">
             <span aria-hidden="true">{"// "}</span>contact
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
+          <h1 className="text-3xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
             Get in Touch
           </h1>
-          <p className="text-[#AAB7A6] text-lg leading-relaxed max-w-2xl">
+          <p className="text-[#AAB7A6] text-base sm:text-lg leading-relaxed max-w-2xl">
             Whether you want to discuss full-stack engineering projects, explore opportunities,
             or talk code, feel free to send a message.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
           {/* Contact Information & Channels */}
-          <div className="lg:col-span-1 space-y-6">
+          <div className="lg:col-span-1 space-y-6 min-w-0">
             <div className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6">
               <h2 className="text-base font-semibold text-[#F0EED9] mb-4">
                 Connect Directly
@@ -225,11 +225,11 @@ export default function ContactPage() {
           </div>
 
           {/* Form */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 min-w-0">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 sm:p-8 space-y-6"
+              className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-4 sm:p-8 space-y-6"
             >
               {/* Full Name */}
               <div>

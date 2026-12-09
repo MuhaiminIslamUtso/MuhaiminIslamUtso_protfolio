@@ -34,7 +34,7 @@ const games = [
 
 export default function ArcadePreview() {
   return (
-    <section className="py-20 bg-[#091722]" aria-labelledby="arcade-preview-heading">
+    <section className="py-14 sm:py-20 bg-[#091722]" aria-labelledby="arcade-preview-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">

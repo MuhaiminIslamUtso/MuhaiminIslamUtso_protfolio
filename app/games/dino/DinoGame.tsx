@@ -522,12 +522,12 @@ export default function DinoGame() {
         </div>
       </div>
 
-      <div className="relative w-full max-w-[800px] aspect-[80/26] bg-[#091722] border border-[#AAB7A6]/25 rounded-xl overflow-hidden shadow-inner">
+      <div className="relative w-full max-w-[800px] min-h-[210px] sm:min-h-[240px] flex items-center justify-center bg-[#091722] border border-[#AAB7A6]/25 rounded-xl overflow-hidden shadow-inner">
         <canvas
           ref={canvasRef}
           width={800}
           height={260}
-          className="w-full h-full block cursor-pointer select-none"
+          className="w-full h-auto block cursor-pointer select-none"
           onClick={() => {
             if (!isPlaying || isGameOver) {
               handleStartGame();
@@ -538,16 +538,16 @@ export default function DinoGame() {
         />
 
         {!isPlaying && (
-          <div className="absolute inset-0 bg-[#091722]/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
-            <span className="text-4xl mb-3 animate-bounce">🦖</span>
-            <h4 className="text-xl font-bold text-[#F0EED9] mb-2">Chrome Dino T-Rex Runner</h4>
-            <p className="text-xs text-[#AAB7A6] max-w-sm mb-6 leading-relaxed">
-              Press <span className="font-mono text-[#F0EED9]">SPACE</span> or click to jump.
-              Use <span className="font-mono text-[#F0EED9]">DOWN ARROW</span> to duck under high drones.
+          <div className="absolute inset-0 bg-[#091722]/85 backdrop-blur-xs flex flex-col items-center justify-center p-4 sm:p-6 text-center">
+            <span className="text-3xl sm:text-4xl mb-2 sm:mb-3 animate-bounce">🦖</span>
+            <h4 className="text-lg sm:text-xl font-bold text-[#F0EED9] mb-1.5 sm:mb-2">Chrome Dino T-Rex Runner</h4>
+            <p className="text-xs text-[#AAB7A6] max-w-sm mb-4 sm:mb-6 leading-relaxed">
+              Press <span className="font-mono text-[#F0EED9]">SPACE</span> or tap to jump.
+              Use <span className="font-mono text-[#F0EED9]">DOWN</span> to duck under drones.
             </p>
             <button
               onClick={handleStartGame}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
+              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
             >
               <Play size={16} />
               Start Running
@@ -556,17 +556,17 @@ export default function DinoGame() {
         )}
 
         {isGameOver && (
-          <div className="absolute inset-0 bg-[#091722]/90 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
-            <h4 className="text-2xl font-bold text-red-400 mb-1">G A M E   O V E R</h4>
-            <p className="font-mono text-sm text-[#F0EED9] mb-1">
+          <div className="absolute inset-0 bg-[#091722]/90 backdrop-blur-xs flex flex-col items-center justify-center p-4 sm:p-6 text-center">
+            <h4 className="text-xl sm:text-2xl font-bold text-red-400 mb-1">G A M E   O V E R</h4>
+            <p className="font-mono text-xs sm:text-sm text-[#F0EED9] mb-1">
               Score: {score.toString().padStart(5, "0")}
             </p>
-            <p className="text-xs text-[#AAB7A6] mb-5">
+            <p className="text-xs text-[#AAB7A6] mb-4 sm:mb-5">
               {score >= highScore && score > 0 ? "🎉 New High Score Recorded!" : "Press Space or Play Again to retry"}
             </p>
             <button
               onClick={handleStartGame}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
             >
               <RotateCcw size={15} />
               Play Again
@@ -575,11 +575,11 @@ export default function DinoGame() {
         )}
 
         {isPaused && !isGameOver && isPlaying && (
-          <div className="absolute inset-0 bg-[#091722]/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
-            <h4 className="text-xl font-bold text-[#F0EED9] mb-4">Run Paused</h4>
+          <div className="absolute inset-0 bg-[#091722]/85 backdrop-blur-xs flex flex-col items-center justify-center p-4 sm:p-6 text-center">
+            <h4 className="text-lg sm:text-xl font-bold text-[#F0EED9] mb-4">Run Paused</h4>
             <button
               onClick={() => setIsPaused(false)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F0EED9] text-[#091722] rounded-lg hover:bg-[#AAB7A6] transition-colors font-semibold text-xs sm:text-sm"
             >
               <Play size={15} />
               Resume Run
@@ -594,7 +594,7 @@ export default function DinoGame() {
             type="button"
             onClick={triggerJump}
             disabled={!isPlaying || isGameOver || isPaused}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#102330] border border-[#AAB7A6]/35 text-[#F0EED9] active:bg-[#F0EED9] active:text-[#091722] rounded-xl font-mono text-sm font-bold transition-all disabled:opacity-40"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 bg-[#102330] border border-[#AAB7A6]/35 text-[#F0EED9] active:bg-[#F0EED9] active:text-[#091722] rounded-xl font-mono text-xs sm:text-sm font-bold transition-all disabled:opacity-40 touch-none select-none"
             aria-label="Jump"
           >
             <ArrowUp size={16} />
@@ -608,7 +608,7 @@ export default function DinoGame() {
             onTouchStart={() => setDucking(true)}
             onTouchEnd={() => setDucking(false)}
             disabled={!isPlaying || isGameOver || isPaused}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] active:bg-[#F0EED9] active:text-[#091722] rounded-xl font-mono text-sm font-bold transition-all disabled:opacity-40"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 bg-[#102330] border border-[#AAB7A6]/20 text-[#AAB7A6] active:bg-[#F0EED9] active:text-[#091722] rounded-xl font-mono text-xs sm:text-sm font-bold transition-all disabled:opacity-40 touch-none select-none"
             aria-label="Duck / Crouch"
           >
             <ArrowDown size={16} />

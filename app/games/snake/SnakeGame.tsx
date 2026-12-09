@@ -182,7 +182,7 @@ export default function SnakeGame() {
   }, [hasStarted, isPaused, isGameOver, difficulty, food, highScore, generateFood]);
 
   return (
-    <div className="flex flex-col items-center max-w-xl mx-auto w-full bg-[#142A38] border border-[#AAB7A6]/20 rounded-2xl p-6">
+    <div className="flex flex-col items-center max-w-xl mx-auto w-full bg-[#142A38] border border-[#AAB7A6]/20 rounded-2xl p-4 sm:p-6">
       <div className="w-full flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
           <h3 className="text-xl font-bold text-[#F0EED9]">Snake Classic</h3>
@@ -204,9 +204,9 @@ export default function SnakeGame() {
         </div>
       </div>
 
-      <div className="w-full flex items-center justify-between gap-2 mb-4 pb-4 border-b border-[#AAB7A6]/20">
+      <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-[#AAB7A6]/20">
         <span className="text-xs font-mono text-[#AAB7A6]">Difficulty:</span>
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-1.5">
           {(["easy", "normal", "hard"] as Difficulty[]).map((d) => (
             <button
               key={d}
@@ -326,7 +326,7 @@ export default function SnakeGame() {
           )}
         </div>
 
-        <div className="block sm:hidden pt-2">
+        <div className="block lg:hidden pt-2">
           <p className="text-[11px] font-mono text-center text-[#AAB7A6] mb-2">
             Touch Controls
           </p>
@@ -335,7 +335,7 @@ export default function SnakeGame() {
             <button
               onClick={() => handleDirectionChange("UP")}
               aria-label="Move Up"
-              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9]"
+              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9] touch-none select-none"
             >
               <ArrowUp size={20} />
             </button>
@@ -344,21 +344,21 @@ export default function SnakeGame() {
             <button
               onClick={() => handleDirectionChange("LEFT")}
               aria-label="Move Left"
-              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9]"
+              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9] touch-none select-none"
             >
               <ArrowLeft size={20} />
             </button>
             <button
               onClick={() => handleDirectionChange("DOWN")}
               aria-label="Move Down"
-              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9]"
+              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9] touch-none select-none"
             >
               <ArrowDown size={20} />
             </button>
             <button
               onClick={() => handleDirectionChange("RIGHT")}
               aria-label="Move Right"
-              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9]"
+              className="p-3 bg-[#102330] active:bg-[#F0EED9] active:text-[#091722] border border-[#AAB7A6]/20 rounded-xl flex items-center justify-center text-[#F0EED9] touch-none select-none"
             >
               <ArrowRight size={20} />
             </button>

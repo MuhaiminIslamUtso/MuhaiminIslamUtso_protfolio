@@ -63,29 +63,29 @@ export default function Navbar() {
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
           aria-label="Main navigation"
         >
-          <div className="flex items-center justify-between h-16 gap-4">
+          <div className="flex items-center justify-between h-16 gap-3">
             {/* Left Side: Compact MU Logo + Brand Name */}
             <Link
               href="/"
-              className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] rounded-md flex-shrink-0"
+              className="flex items-center gap-2 sm:gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] rounded-md flex-shrink-0 min-w-0"
               aria-label="Muhaimin Islam Utso – go to homepage"
             >
               <BrandLogo variant="mark" size="sm" />
-              <span className="font-sans text-sm sm:text-base font-semibold tracking-[0.14em] uppercase text-[#F0EED9] group-hover:text-[#AAB7A6] transition-colors hidden xl:inline">
+              <span className="font-sans text-sm font-semibold tracking-[0.12em] uppercase text-[#F0EED9] group-hover:text-[#AAB7A6] transition-colors hidden 2xl:inline whitespace-nowrap">
                 MUHAIMIN ISLAM UTSO
               </span>
-              <span className="font-mono text-base font-bold tracking-[0.18em] uppercase text-[#F0EED9] group-hover:text-[#AAB7A6] transition-colors xl:hidden">
+              <span className="font-mono text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-[#F0EED9] group-hover:text-[#AAB7A6] transition-colors 2xl:hidden whitespace-nowrap">
                 UTSO
               </span>
             </Link>
 
-            {/* Right Side: Desktop navigation */}
-            <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1" role="list">
+            {/* Right Side: Desktop navigation (switches safely at xl for 10 links without crowding) */}
+            <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0" role="list">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] whitespace-nowrap ${
+                    className={`px-2 xl:px-2.5 py-2 rounded-md text-xs xl:text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] whitespace-nowrap ${
                       isActive(item.href)
                         ? "text-[#F0EED9] bg-[#142A38] border border-[#AAB7A6]/25 font-semibold"
                         : "text-[#AAB7A6] hover:text-[#F0EED9] hover:bg-[#142A38]/70"
@@ -98,10 +98,10 @@ export default function Navbar() {
               ))}
             </ul>
 
-            {/* Mobile menu toggle */}
+            {/* Mobile & Tablet menu toggle */}
             <button
               type="button"
-              className="lg:hidden p-2 rounded-md text-[#AAB7A6] hover:text-[#F0EED9] hover:bg-[#142A38] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+              className="lg:hidden p-2 rounded-md text-[#AAB7A6] hover:text-[#F0EED9] hover:bg-[#142A38] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9] flex-shrink-0"
               onClick={() => setIsOpen((prev) => !prev)}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
@@ -129,10 +129,10 @@ export default function Navbar() {
             aria-hidden="true"
           />
 
-          {/* Menu panel */}
-          <div className="absolute top-0 right-0 w-72 h-full bg-[#102330] border-l border-[#AAB7A6]/20 shadow-2xl overflow-y-auto">
+          {/* Menu panel (flex column prevents footer overlap on short viewports) */}
+          <div className="absolute top-0 right-0 w-[min(18.5rem,85vw)] h-full bg-[#102330] border-l border-[#AAB7A6]/20 shadow-2xl flex flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-[#AAB7A6]/20">
+            <div className="flex items-center justify-between p-4 border-b border-[#AAB7A6]/20 flex-shrink-0">
               <div className="flex items-center gap-2">
                 <BrandLogo variant="mark" size="sm" />
                 <span className="font-mono text-sm text-[#F0EED9] font-semibold tracking-wider">
@@ -141,7 +141,7 @@ export default function Navbar() {
               </div>
               <button
                 type="button"
-                className="p-1 rounded text-[#AAB7A6] hover:text-[#F0EED9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
+                className="p-1.5 rounded text-[#AAB7A6] hover:text-[#F0EED9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0EED9]"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close navigation menu"
               >
@@ -150,7 +150,7 @@ export default function Navbar() {
             </div>
 
             {/* Links */}
-            <ul className="py-2" role="list">
+            <ul className="py-2 flex-1 overflow-y-auto" role="list">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -170,7 +170,7 @@ export default function Navbar() {
             </ul>
 
             {/* Footer */}
-            <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-[#AAB7A6]/20">
+            <div className="p-4 border-t border-[#AAB7A6]/20 flex-shrink-0">
               <p className="font-mono text-xs text-[#AAB7A6] text-center">
                 <span className="text-[#F0EED9]">MU · </span>Full-Stack Developer
               </p>

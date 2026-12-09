@@ -5,7 +5,7 @@ import ProjectCard from "@/app/components/common/ProjectCard";
 
 export default function FeaturedProjects() {
   return (
-    <section className="py-20 bg-[#091722]" aria-labelledby="featured-projects-heading">
+    <section className="py-14 sm:py-20 bg-[#091722]" aria-labelledby="featured-projects-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">

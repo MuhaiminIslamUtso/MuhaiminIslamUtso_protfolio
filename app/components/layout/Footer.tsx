@@ -20,10 +20,10 @@ export default function Footer() {
       aria-label="Site footer"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
           {/* Brand */}
-          <div className="space-y-4">
-            <BrandLogo variant="horizontal" size="md" subtitle="Full-Stack Developer" />
+          <div className="space-y-4 min-w-0">
+            <BrandLogo variant="horizontal" size="sm" subtitle="Full-Stack Developer" className="max-w-full" />
             <p className="text-sm text-[#AAB7A6] leading-relaxed max-w-xs">
               {profile.identity}. Building practical, scalable software solutions every day.
             </p>

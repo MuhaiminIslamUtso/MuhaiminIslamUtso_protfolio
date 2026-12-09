@@ -38,72 +38,72 @@ export default function ArcadePage() {
 
   return (
     <MainLayout>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#102330] border border-[#AAB7A6]/25 rounded-full mb-4">
             <Gamepad2 size={15} className="text-[#F0EED9]" />
             <span className="font-mono text-xs text-[#F0EED9] uppercase tracking-wider">
               Interactive Arcade
             </span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
+          <h1 className="text-3xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
             Developer Mini-Games
           </h1>
-          <p className="text-[#AAB7A6] text-base sm:text-lg leading-relaxed">
+          <p className="text-[#AAB7A6] text-sm sm:text-lg leading-relaxed">
             Take a break from looking through code. Enjoy four complete, custom-built
             mini-games with local score persistence.
           </p>
         </div>
 
         {/* Game Switcher Tabs - Order: Dino, Snake, Memory, Platformer */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-10">
           <button
             onClick={() => handleSelectGame("dino")}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
               activeGame === "dino"
                 ? "bg-[#F0EED9] text-[#091722] font-semibold border border-[#F0EED9]"
                 : "bg-[#142A38] text-[#AAB7A6] hover:text-[#F0EED9] border border-[#AAB7A6]/20"
             }`}
           >
             <span role="img" aria-hidden="true">🦖</span>
-            Chrome Dino Runner
+            <span>Chrome Dino</span>
           </button>
 
           <button
             onClick={() => handleSelectGame("snake")}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
               activeGame === "snake"
                 ? "bg-[#F0EED9] text-[#091722] font-semibold border border-[#F0EED9]"
                 : "bg-[#142A38] text-[#AAB7A6] hover:text-[#F0EED9] border border-[#AAB7A6]/20"
             }`}
           >
             <span role="img" aria-hidden="true">🐍</span>
-            Snake Classic
+            <span>Snake Classic</span>
           </button>
 
           <button
             onClick={() => handleSelectGame("memory")}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
               activeGame === "memory"
                 ? "bg-[#F0EED9] text-[#091722] font-semibold border border-[#F0EED9]"
                 : "bg-[#142A38] text-[#AAB7A6] hover:text-[#F0EED9] border border-[#AAB7A6]/20"
             }`}
           >
             <span role="img" aria-hidden="true">🃏</span>
-            Tech Memory Match
+            <span>Memory Match</span>
           </button>
 
           <button
             onClick={() => handleSelectGame("adventure")}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
               activeGame === "adventure"
                 ? "bg-[#F0EED9] text-[#091722] font-semibold border border-[#F0EED9]"
                 : "bg-[#142A38] text-[#AAB7A6] hover:text-[#F0EED9] border border-[#AAB7A6]/20"
             }`}
           >
             <span role="img" aria-hidden="true">🏃</span>
-            Platform Adventure (Phaser)
+            <span>Platform Adventure</span>
           </button>
         </div>
 

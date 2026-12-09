@@ -171,7 +171,7 @@ export default function MemoryGame() {
   };
 
   return (
-    <div className="flex flex-col items-center max-w-2xl mx-auto w-full bg-[#142A38] border border-[#AAB7A6]/20 rounded-2xl p-6">
+    <div className="flex flex-col items-center max-w-2xl mx-auto w-full bg-[#142A38] border border-[#AAB7A6]/20 rounded-2xl p-4 sm:p-6">
       <div className="w-full flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
           <h3 className="text-xl font-bold text-[#F0EED9]">Tech Memory Match</h3>
@@ -204,15 +204,15 @@ export default function MemoryGame() {
         </div>
       </div>
 
-      <div className="w-full flex items-center justify-between gap-2 mb-6 pb-4 border-b border-[#AAB7A6]/20">
-        <div className="flex items-center gap-2">
+      <div className="w-full flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#AAB7A6]/20">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-mono text-[#AAB7A6]">Pairs:</span>
-          <div className="flex gap-1">
+          <div className="flex flex-wrap gap-1">
             {(["easy", "medium", "hard"] as Difficulty[]).map((d) => (
               <button
                 key={d}
                 onClick={() => handleDifficultyChange(d)}
-                className={`px-3 py-1 rounded text-xs font-mono uppercase transition-colors ${
+                className={`px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono uppercase transition-colors ${
                   difficulty === d
                     ? "bg-[#F0EED9] text-[#091722] font-bold"
                     : "bg-[#102330] text-[#AAB7A6] hover:text-[#F0EED9]"
@@ -234,7 +234,7 @@ export default function MemoryGame() {
       </div>
 
       <div
-        className={`w-full grid gap-3 ${
+        className={`w-full grid gap-2 sm:gap-3 ${
           difficulty === "easy"
             ? "grid-cols-4 max-w-md"
             : difficulty === "medium"
@@ -261,11 +261,11 @@ export default function MemoryGame() {
               }`}
             >
               {isFlipped || isMatched ? (
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-2">
-                  <div className="w-10 h-10 rounded-lg bg-[#F0EED9] flex items-center justify-center text-[#091722] font-bold text-sm font-mono mb-1">
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-1 sm:p-2">
+                  <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-[#F0EED9] flex items-center justify-center text-[#091722] font-bold text-xs sm:text-sm font-mono mb-0.5 sm:mb-1">
                     {card.icon}
                   </div>
-                  <span className="text-[11px] font-mono text-[#F0EED9] font-medium truncate max-w-full">
+                  <span className="text-[10px] sm:text-[11px] font-mono text-[#F0EED9] font-medium truncate max-w-full">
                     {card.name}
                   </span>
                 </div>

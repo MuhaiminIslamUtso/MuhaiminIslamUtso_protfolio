@@ -48,23 +48,23 @@ export default function ProjectsPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         {/* Page header */}
-        <div className="mb-12">
+        <div className="mb-10 sm:mb-12">
           <p className="font-mono text-[#AAB7A6] text-xs uppercase tracking-widest mb-3">
             <span aria-hidden="true">{"// "}</span>projects
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
+          <h1 className="text-3xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
             Projects &amp; Work
           </h1>
-          <p className="text-[#AAB7A6] text-lg leading-relaxed max-w-2xl">
+          <p className="text-[#AAB7A6] text-base sm:text-lg leading-relaxed max-w-2xl">
             Featured full-stack systems, software engineering applications, and
             ongoing mobile development projects.
           </p>
         </div>
 
         {/* Search and Filters Bar */}
-        <div className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 mb-10 space-y-4">
+        <div className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-4 sm:p-6 mb-8 sm:mb-10 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Search Input */}
             <div className="relative">

@@ -70,16 +70,16 @@ const experiences = [
 export default function ExperiencePage() {
   return (
     <MainLayout>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         {/* Page header */}
-        <div className="mb-12">
+        <div className="mb-10 sm:mb-12">
           <p className="font-mono text-[#AAB7A6] text-xs uppercase tracking-widest mb-3">
             <span aria-hidden="true">{"// "}</span>experience
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
+          <h1 className="text-3xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
             Learning Journey &amp; Practical Development
           </h1>
-          <p className="text-[#AAB7A6] text-lg leading-relaxed">
+          <p className="text-[#AAB7A6] text-base sm:text-lg leading-relaxed">
             My development experience through academic projects, technical engineering,
             and hands-on full-stack development.
           </p>
@@ -97,21 +97,21 @@ export default function ExperiencePage() {
         <div className="relative space-y-6" role="list" aria-label="Experience timeline">
           {/* Vertical line */}
           <div
-            className="absolute left-6 top-0 bottom-0 w-px bg-[#AAB7A6]/25"
+            className="absolute left-3.5 sm:left-6 top-0 bottom-0 w-px bg-[#AAB7A6]/25"
             aria-hidden="true"
           />
 
           {experiences.map((exp, i) => {
             const Icon = exp.icon;
             return (
-              <article key={i} className="relative pl-16" role="listitem">
+              <article key={i} className="relative pl-10 sm:pl-16 min-w-0" role="listitem">
                 {/* Dot */}
                 <div
-                  className="absolute left-4 top-5 w-4 h-4 rounded-full bg-[#F0EED9] border-2 border-[#091722] z-10"
+                  className="absolute left-1.5 sm:left-4 top-5 w-4 h-4 rounded-full bg-[#F0EED9] border-2 border-[#091722] z-10"
                   aria-hidden="true"
                 />
 
-                <div className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6">
+                <div className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-4 sm:p-6">
                   <div className="flex items-start gap-3 mb-4">
                     <div className="w-9 h-9 rounded-lg bg-[#102330] border border-[#AAB7A6]/20 flex items-center justify-center flex-shrink-0">
                       <Icon size={16} className="text-[#F0EED9]" />

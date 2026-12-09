@@ -69,16 +69,16 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
   const featuredResumeProjects = projects.slice(0, 2);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
       {/* Page header */}
       <div className="mb-8 no-print">
         <p className="font-mono text-[#AAB7A6] text-xs uppercase tracking-widest mb-3">
           <span aria-hidden="true">{"// "}</span>curriculum-vitae
         </p>
-        <h1 className="text-4xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
+        <h1 className="text-3xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
           My Resume / CV
         </h1>
-        <p className="text-[#AAB7A6] text-lg">
+        <p className="text-[#AAB7A6] text-base sm:text-lg">
           Updated profile, technical skills, featured projects, education, and verified credentials.
         </p>
       </div>
@@ -120,7 +120,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
       </div>
 
       {/* Main Card */}
-      <div className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-6 sm:p-8 mb-8">
+      <div className="bg-[#142A38] border border-[#AAB7A6]/20 rounded-xl p-4 sm:p-8 mb-8 min-w-0">
         {/* Candidate Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#AAB7A6]/20">
           <div className="flex items-start gap-4">
@@ -491,9 +491,9 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
               </div>
 
               {/* Terminal Console Content */}
-              <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm overflow-x-auto">
+              <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm overflow-x-auto max-w-full">
                 {activeTab === "manifest" && (
-                  <pre className="text-[#F0EED9] leading-relaxed">
+                  <pre className="text-[#F0EED9] leading-relaxed whitespace-pre-wrap break-words">
                     <code>
 {`// CANDIDATE PROFILE MANIFEST
 {

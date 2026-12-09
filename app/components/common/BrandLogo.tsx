@@ -9,9 +9,9 @@ export interface BrandLogoProps {
 }
 
 const sizeMap = {
-  sm: { icon: 28, title: "text-sm", sub: "text-[9px]" },
-  md: { icon: 34, title: "text-base", sub: "text-[10px]" },
-  lg: { icon: 44, title: "text-lg", sub: "text-xs" },
+  sm: { icon: 28, title: "text-xs sm:text-sm", sub: "text-[9px]" },
+  md: { icon: 34, title: "text-sm sm:text-base", sub: "text-[10px]" },
+  lg: { icon: 44, title: "text-base sm:text-lg", sub: "text-xs" },
 };
 
 /**
@@ -76,15 +76,15 @@ export default function BrandLogo({
     <div className={`inline-flex items-center gap-2.5 ${className}`}>
       <MuMonogramSvg size={dims.icon} theme={theme} className="flex-shrink-0" />
       {variant === "horizontal" && (
-        <div className="flex flex-col leading-none">
+        <div className="flex flex-col leading-none min-w-0">
           <span
-            className={`font-sans font-semibold tracking-[0.14em] uppercase ${dims.title} ${primaryText}`}
+            className={`font-sans font-semibold tracking-[0.1em] sm:tracking-[0.14em] uppercase ${dims.title} ${primaryText}`}
           >
             MUHAIMIN ISLAM UTSO
           </span>
           {subtitle && (
             <span
-              className={`font-mono tracking-[0.18em] uppercase mt-1 ${dims.sub} ${secondaryText}`}
+              className={`font-mono tracking-[0.14em] sm:tracking-[0.18em] uppercase mt-1 ${dims.sub} ${secondaryText}`}
             >
               {subtitle}
             </span>

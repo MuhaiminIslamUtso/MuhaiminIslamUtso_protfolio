@@ -12,16 +12,16 @@ export const metadata: Metadata = {
 export default function SkillsPage() {
   return (
     <MainLayout>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         {/* Page header */}
-        <div className="mb-12">
+        <div className="mb-10 sm:mb-12">
           <p className="font-mono text-[#AAB7A6] text-xs uppercase tracking-widest mb-3">
             <span aria-hidden="true">{"// "}</span>technical skills
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
+          <h1 className="text-3xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
             Technologies I Work With
           </h1>
-          <p className="text-[#AAB7A6] text-lg leading-relaxed max-w-2xl">
+          <p className="text-[#AAB7A6] text-base sm:text-lg leading-relaxed max-w-2xl">
             Languages, frameworks, databases, and engineering tools used across my
             full-stack web, enterprise, and mobile projects.
           </p>

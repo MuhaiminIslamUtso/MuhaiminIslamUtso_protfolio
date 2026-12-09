@@ -53,16 +53,16 @@ const educationHistory = [
 export default function EducationPage() {
   return (
     <MainLayout>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         {/* Page header */}
-        <div className="mb-12">
+        <div className="mb-10 sm:mb-12">
           <p className="font-mono text-[#AAB7A6] text-xs uppercase tracking-widest mb-3">
             <span aria-hidden="true">{"// "}</span>education
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
+          <h1 className="text-3xl sm:text-5xl font-bold text-[#F0EED9] mb-4">
             Academic Background
           </h1>
-          <p className="text-[#AAB7A6] text-lg leading-relaxed">
+          <p className="text-[#AAB7A6] text-base sm:text-lg leading-relaxed">
             My educational journey from school foundations to university-level computer science.
           </p>
         </div>
