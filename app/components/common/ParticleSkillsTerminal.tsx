@@ -29,116 +29,130 @@ interface TargetPoint {
   y: number;
 }
 
-interface SkillTextLayout {
-  lines: string[];
-  fontSize: number;
-  lineHeight: number;
-  fontString: string;
-  startY: number;
-  boxHeight: number;
-}
-
 function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-function getBaseBoxHeight(width: number): number {
-  if (width >= 1024) return 270;
-  if (width >= 640) return 250;
-  return 220;
-}
-
-function computeSkillLayout(
+function computeSkillLinesAndFont(
   skill: string,
   width: number,
-  baseHeight: number,
+  height: number,
   fontFamily: string,
   measureCtx: CanvasRenderingContext2D
-): SkillTextLayout {
-  const padX = 20;
-  const padY = 28;
-  const maxW = Math.max(60, width - padX * 2);
+): { lines: string[]; fontSize: number; lineHeight: number } {
+  const maxW = Math.max(60, width - 32);
+  const maxH = Math.max(60, height - 36);
+  let fontSize = Math.round(Math.min(44, Math.max(24, width * 0.095)));
 
-  let fontSize = Math.round(Math.min(42, Math.max(22, width * 0.088)));
   const tokens = skill.trim().split(/\s+/);
+  let lines: string[] = [skill];
 
-  // Ensure no single unbreakable token ever overflows horizontally
+  // Try whole-word wrapping if single line overflows box width
   measureCtx.font = `700 ${fontSize}px ${fontFamily}`;
-  const widestWord = Math.max(
-    ...tokens.map((word) => measureCtx.measureText(word).width)
-  );
-  if (widestWord > maxW) {
-    fontSize = Math.max(14, Math.floor(fontSize * (maxW / widestWord)));
-  }
-
-  measureCtx.font = `700 ${fontSize}px ${fontFamily}`;
-
-  // Wrap strictly at whole-word boundaries (never splitting a word across two lines)
-  const lines: string[] = [];
-  let currentLine = "";
-
-  for (const token of tokens) {
-    const candidate = currentLine ? `${currentLine} ${token}` : token;
-    if (measureCtx.measureText(candidate).width <= maxW) {
-      currentLine = candidate;
-    } else {
-      if (currentLine) lines.push(currentLine);
-      currentLine = token;
+  if (measureCtx.measureText(skill).width > maxW && tokens.length >= 2) {
+    // Ensure largest individual word fits
+    const widestWord = Math.max(
+      ...tokens.map((w) => measureCtx.measureText(w).width)
+    );
+    if (widestWord > maxW) {
+      fontSize = Math.max(16, Math.floor(fontSize * (maxW / widestWord)));
+      measureCtx.font = `700 ${fontSize}px ${fontFamily}`;
     }
+
+    const wrapped: string[] = [];
+    let current = "";
+    for (const token of tokens) {
+      const candidate = current ? `${current} ${token}` : token;
+      if (measureCtx.measureText(candidate).width <= maxW) {
+        current = candidate;
+      } else {
+        if (current) wrapped.push(current);
+        current = token;
+      }
+    }
+    if (current) wrapped.push(current);
+    lines = wrapped;
   }
-  if (currentLine) lines.push(currentLine);
 
-  const lineHeight = Math.round(fontSize * 1.24);
-  const totalTextHeight = lines.length * lineHeight;
-  const boxHeight = Math.max(baseHeight, Math.ceil(totalTextHeight + padY * 2));
-  const startY = boxHeight / 2 - ((lines.length - 1) * lineHeight) / 2;
+  // Scale font down cleanly if any line still exceeds width or total height
+  let widestLine = Math.max(...lines.map((l) => measureCtx.measureText(l).width));
+  if (widestLine > maxW) {
+    fontSize = Math.max(15, Math.floor(fontSize * (maxW / widestLine)));
+    measureCtx.font = `700 ${fontSize}px ${fontFamily}`;
+  }
 
-  return {
-    lines,
-    fontSize,
-    lineHeight,
-    fontString: `700 ${fontSize}px ${fontFamily}`,
-    startY,
-    boxHeight,
-  };
+  let lineHeight = Math.round(fontSize * 1.22);
+  if (lines.length * lineHeight > maxH) {
+    fontSize = Math.max(15, Math.floor(maxH / lines.length / 1.22));
+    lineHeight = Math.round(fontSize * 1.22);
+  }
+
+  widestLine = Math.max(...lines.map((l) => measureCtx.measureText(l).width));
+  if (widestLine > maxW) {
+    fontSize = Math.max(14, Math.floor(fontSize * (maxW / widestLine)));
+    lineHeight = Math.round(fontSize * 1.22);
+  }
+
+  return { lines, fontSize, lineHeight };
 }
 
 function sampleSkillPoints(
-  layout: SkillTextLayout,
+  skill: string,
   width: number,
-  dpr: number
+  height: number,
+  dpr: number,
+  fontFamily: string
 ): TargetPoint[] {
-  if (typeof document === "undefined" || width <= 0 || layout.boxHeight <= 0) {
-    return [];
-  }
+  if (typeof document === "undefined" || width <= 0 || height <= 0) return [];
 
   const off = document.createElement("canvas");
-  off.width = Math.max(1, Math.round(width * dpr));
-  off.height = Math.max(1, Math.round(layout.boxHeight * dpr));
-  const offCtx = off.getContext("2d");
-  if (!offCtx) return [];
+  const backingW = Math.max(1, Math.round(width * dpr));
+  const backingH = Math.max(1, Math.round(height * dpr));
+  off.width = backingW;
+  off.height = backingH;
+  const ctx = off.getContext("2d");
+  if (!ctx) return [];
 
-  offCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  offCtx.font = layout.fontString;
-  offCtx.fillStyle = "#FFFFFF";
-  offCtx.textAlign = "center";
-  offCtx.textBaseline = "middle";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  layout.lines.forEach((line, i) => {
-    offCtx.fillText(line, width / 2, layout.startY + i * layout.lineHeight);
+  const { lines, fontSize, lineHeight } = computeSkillLinesAndFont(
+    skill,
+    width,
+    height,
+    fontFamily,
+    ctx
+  );
+
+  ctx.font = `700 ${fontSize}px ${fontFamily}`;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  const startY = height / 2 - ((lines.length - 1) * lineHeight) / 2;
+  lines.forEach((line, i) => {
+    ctx.fillText(line, width / 2, startY + i * lineHeight);
   });
 
-  const img = offCtx.getImageData(0, 0, off.width, off.height).data;
+  const img = ctx.getImageData(0, 0, backingW, backingH).data;
   const points: TargetPoint[] = [];
-  const sampleStepPx = Math.max(2, Math.round(2 * dpr));
 
-  for (let py = 0; py < off.height; py += sampleStepPx) {
-    for (let px = 0; px < off.width; px += sampleStepPx) {
-      const alpha = img[(py * off.width + px) * 4 + 3];
-      if (alpha > 96) {
+  // Sample every ~1.25 CSS px so punctuation & thin stems (C#, C++, Node.js) stay complete
+  const stepPx = Math.max(1, Math.round(1.25 * dpr));
+
+  for (let py = 0; py < backingH; py += stepPx) {
+    for (let px = 0; px < backingW; px += stepPx) {
+      if (img[(py * backingW + px) * 4 + 3] > 88) {
         points.push({ x: px / dpr, y: py / dpr });
       }
     }
+  }
+
+  // Deterministic Fisher-Yates shuffle so 1:1 coverage fills every letter evenly
+  for (let i = points.length - 1; i > 0; i--) {
+    const j = (i * 2654435761) % (i + 1);
+    const tmp = points[i];
+    points[i] = points[j];
+    points[j] = tmp;
   }
 
   return points;
@@ -166,7 +180,6 @@ export default function ParticleSkillsTerminal() {
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -178,63 +191,46 @@ export default function ParticleSkillsTerminal() {
     let height = 0;
     let dpr = 1;
     let rafId = 0;
-    let skillIndex = 0; // Always starts from skill 0 on reload / return to Home
+    let skillIndex = 0; // Always starts at first skill on Home reload / return
     let phase: "morph" | "hold" = "morph";
     let phaseElapsed = 0;
     let lastTs = 0;
     let isInView = true;
     let isTabVisible = !document.hidden;
-    let pointerRepelStrength = 0;
-    let currentLayout: SkillTextLayout | null = null;
     let fontFamily = '"Inter", system-ui, -apple-system, sans-serif';
 
     const pointer = { x: -9999, y: -9999, active: false };
     let particles: Particle[] = [];
 
-    const syncCanvasDimensions = (w: number, h: number) => {
-      dpr = Math.min(window.devicePixelRatio || 1, 3);
-      width = w;
-      height = h;
-      container.style.height = `${h}px`;
-      canvas.width = Math.max(1, Math.round(w * dpr));
-      canvas.height = Math.max(1, Math.round(h * dpr));
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const prepareSkillLayoutAndPoints = (index: number, w: number) => {
-      const baseH = getBaseBoxHeight(w);
-      const layout = computeSkillLayout(ALL_SKILLS[index], w, baseH, fontFamily, ctx);
-      if (layout.boxHeight !== height || w !== width) {
-        syncCanvasDimensions(w, layout.boxHeight);
-      }
-      currentLayout = layout;
-      return sampleSkillPoints(layout, w, dpr);
-    };
-
-    const createParticlesForSize = (w: number) => {
-      const count = w < 460 ? 1100 : w < 720 ? 1600 : 2100;
-      const points = prepareSkillLayoutAndPoints(skillIndex, w);
+    const createParticles = (w: number, h: number) => {
+      const count = w < 480 ? 1500 : w < 800 ? 2400 : 3200;
+      const points = sampleSkillPoints(
+        ALL_SKILLS[skillIndex],
+        w,
+        h,
+        dpr,
+        fontFamily
+      );
       const next: Particle[] = new Array(count);
 
       for (let i = 0; i < count; i++) {
         const pt =
           points.length > 0
-            ? points[(i * 7) % points.length]
-            : { x: w / 2, y: height / 2 };
+            ? points[i % points.length]
+            : { x: w / 2, y: h / 2 };
+
         const angle = (i * 2.39996) % (Math.PI * 2);
-        const radius = 24 + (i % 45) * 2.4;
+        const radius = 32 + (i % 55) * 2.2;
         const sx = Math.max(
           8,
-          Math.min(w - 8, w / 2 + Math.cos(angle) * radius * 1.4)
+          Math.min(w - 8, w / 2 + Math.cos(angle) * radius * 1.45)
         );
         const sy = Math.max(
           8,
-          Math.min(height - 8, height / 2 + Math.sin(angle) * radius * 0.75)
+          Math.min(h - 8, h / 2 + Math.sin(angle) * radius * 0.8)
         );
-        const delay = (i % 19) * 0.012;
-        const span = Math.max(0.58, 1 - delay - (i % 7) * 0.02);
+        const delay = (i % 23) * 0.0095;
+        const span = Math.max(0.6, 1 - delay - (i % 7) * 0.015);
 
         next[i] = {
           sx,
@@ -247,9 +243,9 @@ export default function ParticleSkillsTerminal() {
           oy: 0,
           delay,
           span,
-          windX: (18 + (i % 26)) * (i % 2 === 0 ? 1 : 0.7),
-          windY: (((i % 11) - 5) / 5) * (20 + (i % 18)),
-          size: 0.9 + (i % 5) * 0.24,
+          windX: (18 + (i % 28)) * (i % 2 === 0 ? 1 : 0.72),
+          windY: Math.sin(i * 0.73) * (18 + (i % 18)),
+          size: w < 480 ? 1.05 + (i % 4) * 0.2 : 1.1 + (i % 5) * 0.2,
           tone: i % 10 < 7 ? 0 : 1,
         };
       }
@@ -261,99 +257,51 @@ export default function ParticleSkillsTerminal() {
 
     const assignNextSkillTargets = () => {
       skillIndex = (skillIndex + 1) % ALL_SKILLS.length;
-      const points = prepareSkillLayoutAndPoints(skillIndex, width);
+      const points = sampleSkillPoints(
+        ALL_SKILLS[skillIndex],
+        width,
+        height,
+        dpr,
+        fontFamily
+      );
       if (points.length === 0) return;
-
-      const stride =
-        points.length > particles.length
-          ? points.length / particles.length
-          : 1;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.sx = p.x;
         p.sy = p.y;
-        const ptIdx =
-          points.length > particles.length
-            ? Math.min(points.length - 1, Math.floor(i * stride))
-            : (i * 13) % points.length;
-        const pt = points[ptIdx];
+        const pt = points[i % points.length];
         p.tx = pt.x;
         p.ty = pt.y;
-        p.delay = ((i * 7) % 23) * 0.0105;
-        p.span = Math.max(0.58, 1 - p.delay - ((i * 3) % 9) * 0.015);
-        p.windX = 16 + ((i * 11) % 32);
-        p.windY = Math.sin(i * 0.73) * (18 + (i % 20));
+        p.delay = ((i * 7) % 23) * 0.0095;
+        p.span = Math.max(0.6, 1 - p.delay - ((i * 3) % 9) * 0.015);
+        p.windX = 16 + ((i * 11) % 30);
+        p.windY = Math.sin(i * 0.73) * (16 + (i % 20));
       }
 
       phase = "morph";
       phaseElapsed = 0;
     };
 
-    const handleResize = () => {
+    const syncSizeAndParticles = () => {
       const rect = container.getBoundingClientRect();
       const nextW = Math.max(1, Math.floor(rect.width));
+      const nextH = Math.max(1, Math.floor(rect.height));
       const nextDpr = Math.min(window.devicePixelRatio || 1, 3);
-      if (nextW === width && nextDpr === dpr && currentLayout) return;
-      createParticlesForSize(nextW);
-    };
-
-    const drawRealText = (alpha: number) => {
-      if (!currentLayout || alpha <= 0.01) return;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.font = currentLayout.fontString;
-      ctx.fillStyle = "#F0EED9";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.shadowColor = "rgba(170, 183, 166, 0.28)";
-      ctx.shadowBlur = 10;
-
-      currentLayout.lines.forEach((line, i) => {
-        ctx.fillText(
-          line,
-          width / 2,
-          currentLayout!.startY + i * currentLayout!.lineHeight
-        );
-      });
-      ctx.restore();
-    };
-
-    const drawParticles = (alphaScale: number) => {
-      if (alphaScale <= 0.01) return;
-
-      // Subtle ambient glow halo pass
-      ctx.fillStyle = `rgba(240, 238, 217, ${0.1 * alphaScale})`;
-      ctx.beginPath();
-      for (let i = 0; i < particles.length; i += 2) {
-        const p = particles[i];
-        const r = p.size + 1.3;
-        ctx.rect(p.x - r, p.y - r, r * 2, r * 2);
-      }
-      ctx.fill();
-
-      // Cream sand grains across 3 subtle opacity buckets
-      const creamAlphaBuckets = [0.62, 0.82, 0.96];
-      for (let b = 0; b < creamAlphaBuckets.length; b++) {
-        ctx.fillStyle = `rgba(240, 238, 217, ${creamAlphaBuckets[b] * alphaScale})`;
-        ctx.beginPath();
-        for (let i = b; i < particles.length; i += creamAlphaBuckets.length) {
-          const p = particles[i];
-          if (p.tone !== 0) continue;
-          ctx.rect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
-        }
-        ctx.fill();
+      if (nextW === width && nextH === height && nextDpr === dpr && particles.length > 0) {
+        return;
       }
 
-      // Muted sage sand grains
-      ctx.fillStyle = `rgba(170, 183, 166, ${0.84 * alphaScale})`;
-      ctx.beginPath();
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        if (p.tone !== 1) continue;
-        ctx.rect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
-      }
-      ctx.fill();
+      width = nextW;
+      height = nextH;
+      dpr = nextDpr;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      createParticles(width, height);
     };
 
     const frame = (ts: number) => {
@@ -377,9 +325,8 @@ export default function ParticleSkillsTerminal() {
       ctx.clearRect(0, 0, width, height);
 
       const globalT = phase === "morph" ? Math.min(1, phaseElapsed / MORPH_MS) : 1;
-      const repelRadius = 62;
+      const repelRadius = 64;
       const repelRadiusSq = repelRadius * repelRadius;
-      let maxOffset = 0;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -413,34 +360,40 @@ export default function ParticleSkillsTerminal() {
         p.oy *= 0.87;
         p.x = baseX + p.ox;
         p.y = baseY + p.oy;
-
-        const absOx = Math.abs(p.ox) + Math.abs(p.oy);
-        if (absOx > maxOffset) maxOffset = absOx;
       }
 
-      // Smooth cross-fade into crisp real vector text on settle, and particles during morph/pointer deflection
-      const targetInteractive = pointer.active || maxOffset > 1.2 ? 1 : 0;
-      pointerRepelStrength += (targetInteractive - pointerRepelStrength) * 0.22;
-
-      if (phase === "hold") {
-        const enterT = Math.min(1, phaseElapsed / 140);
-        const exitT =
-          phaseElapsed > HOLD_MS - 140
-            ? Math.max(0, (HOLD_MS - phaseElapsed) / 140)
-            : 1;
-        const steadyTextAlpha = Math.min(enterT, exitT);
-        const finalTextAlpha = steadyTextAlpha * (1 - pointerRepelStrength);
-        const finalParticleAlpha = Math.max(1 - steadyTextAlpha, pointerRepelStrength);
-
-        drawRealText(finalTextAlpha);
-        drawParticles(finalParticleAlpha);
-      } else {
-        // Reveal smooth text blend right at final 10% of morph arrival (when not deflecting)
-        const arriveBlend =
-          globalT > 0.88 ? ((globalT - 0.88) / 0.12) * (1 - pointerRepelStrength) : 0;
-        drawRealText(arriveBlend);
-        drawParticles(1 - arriveBlend);
+      // Soft ambient glow halo pass (lightweight 4-batch render for crisp 60fps)
+      ctx.fillStyle = "rgba(240, 238, 217, 0.11)";
+      ctx.beginPath();
+      for (let i = 0; i < particles.length; i += 2) {
+        const p = particles[i];
+        const r = p.size + 1.15;
+        ctx.rect(p.x - r, p.y - r, r * 2, r * 2);
       }
+      ctx.fill();
+
+      // Cream sand grains across subtle opacity variations
+      const creamBuckets = [0.68, 0.85, 0.98];
+      for (let b = 0; b < creamBuckets.length; b++) {
+        ctx.fillStyle = `rgba(240, 238, 217, ${creamBuckets[b]})`;
+        ctx.beginPath();
+        for (let i = b; i < particles.length; i += creamBuckets.length) {
+          const p = particles[i];
+          if (p.tone !== 0) continue;
+          ctx.rect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+        }
+        ctx.fill();
+      }
+
+      // Sage sand grains
+      ctx.fillStyle = "rgba(170, 183, 166, 0.86)";
+      ctx.beginPath();
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (p.tone !== 1) continue;
+        ctx.rect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+      }
+      ctx.fill();
 
       rafId = requestAnimationFrame(frame);
     };
@@ -454,6 +407,7 @@ export default function ParticleSkillsTerminal() {
 
     let io: IntersectionObserver | null = null;
     let ro: ResizeObserver | null = null;
+    let mountedLoaderWait = false;
 
     const onVisibilityChange = () => {
       isTabVisible = !document.hidden;
@@ -492,17 +446,12 @@ export default function ParticleSkillsTerminal() {
       pointer.active = false;
     };
 
-    const fontsReady =
-      typeof document !== "undefined" && document.fonts?.ready
-        ? document.fonts.ready
-        : Promise.resolve();
-
-    fontsReady.then(() => {
+    const startAfterFonts = () => {
       if (cancelled) return;
-      const computed = getComputedStyle(container).fontFamily;
-      if (computed) fontFamily = computed;
+      const computedFont = getComputedStyle(container).fontFamily;
+      if (computedFont) fontFamily = computedFont;
 
-      handleResize();
+      syncSizeAndParticles();
 
       io = new IntersectionObserver(
         (entries) => {
@@ -518,7 +467,7 @@ export default function ParticleSkillsTerminal() {
       );
       io.observe(container);
 
-      ro = new ResizeObserver(() => handleResize());
+      ro = new ResizeObserver(() => syncSizeAndParticles());
       ro.observe(container);
 
       document.addEventListener("visibilitychange", onVisibilityChange);
@@ -530,11 +479,30 @@ export default function ParticleSkillsTerminal() {
       canvas.addEventListener("touchcancel", onTouchEnd, { passive: true });
 
       ensureRunning();
+    };
+
+    const fontsReady =
+      typeof document !== "undefined" && document.fonts?.ready
+        ? document.fonts.ready
+        : Promise.resolve();
+
+    fontsReady.then(() => {
+      if (cancelled) return;
+      const loaderEl = document.querySelector('[data-mu-loading-screen="true"]');
+      if (loaderEl) {
+        mountedLoaderWait = true;
+        window.addEventListener("mu:loader-done", startAfterFonts, { once: true });
+      } else {
+        startAfterFonts();
+      }
     });
 
     return () => {
       cancelled = true;
       if (rafId) cancelAnimationFrame(rafId);
+      if (mountedLoaderWait) {
+        window.removeEventListener("mu:loader-done", startAfterFonts);
+      }
       io?.disconnect();
       ro?.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
@@ -568,7 +536,7 @@ export default function ParticleSkillsTerminal() {
         ))}
       </ul>
 
-      {/* Particle Canvas Area OR Static Reduced-Motion Fallback */}
+      {/* One-by-One Particle Sand Canvas OR Static Reduced-Motion Fallback */}
       {reducedMotion ? (
         <div className="p-4 sm:p-5 bg-[#091722]/75 min-h-[220px] sm:min-h-[250px] lg:min-h-[270px] flex flex-wrap content-center gap-x-3 gap-y-2 text-xs sm:text-sm leading-relaxed">
           {skillListForSR.map((skill, idx) => (
@@ -583,7 +551,7 @@ export default function ParticleSkillsTerminal() {
       ) : (
         <div
           ref={containerRef}
-          className="relative w-full min-h-[220px] sm:min-h-[250px] lg:min-h-[270px] bg-[#091722]/75 overflow-hidden"
+          className="relative w-full h-[220px] sm:h-[250px] lg:h-[270px] bg-[#091722]/75 overflow-hidden"
         >
           <canvas
             ref={canvasRef}
