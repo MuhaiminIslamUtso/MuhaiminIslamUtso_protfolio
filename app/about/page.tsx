@@ -10,7 +10,7 @@ import ScrollReveal from "@/app/components/common/ScrollReveal";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Muhaimin Islam Utso – his journey, interests, and goals as a Full-Stack Developer and AIUB CSE student.",
+    "Learn about Muhaimin Islam Utso – his journey, interests, and goals as a Full-Stack Developer.",
 };
 
 export default function AboutPage() {

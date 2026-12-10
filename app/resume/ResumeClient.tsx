@@ -156,7 +156,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
           <div className="flex items-center gap-2 no-print">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-[#102330] text-[#F0EED9] border border-[#AAB7A6]/25">
               <span className="w-2 h-2 rounded-full bg-[#F0EED9]" />
-              AIUB CSE · 2022–2027
+              {profile.roleTitle} · {profile.location}
             </span>
           </div>
         </div>
@@ -659,7 +659,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
           <span>git log -1 --pretty=format:&quot;resume &amp; cisco certification synced&quot;</span>
         </p>
         <span className="font-mono text-[11px] text-[#F0EED9] bg-[#142A38] px-2.5 py-1 rounded border border-[#AAB7A6]/20 self-start sm:self-auto">
-          AIUB CSE · 2022 – Expected 2027
+          {profile.roleTitle} · {profile.location}
         </span>
       </div>
     </div>

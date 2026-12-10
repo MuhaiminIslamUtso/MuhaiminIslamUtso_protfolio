@@ -8,12 +8,11 @@ export const metadata: Metadata = {
     template: "%s | MUHAIMIN ISLAM UTSO",
   },
   description:
-    "Portfolio of Muhaimin Islam Utso (MU), a Full-Stack Developer and CSE student at AIUB specialising in Next.js, React, TypeScript, Node.js, and C#/.NET.",
+    "Portfolio of Muhaimin Islam Utso (MU), a Full-Stack Developer specialising in Next.js, React, TypeScript, Node.js, and C#/.NET.",
   keywords: [
     "Muhaimin Islam Utso",
     "MU",
     "UTSO",
-    "AIUB",
     "Full-Stack Developer",
     "portfolio",
     "React",

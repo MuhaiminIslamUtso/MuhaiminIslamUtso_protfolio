@@ -7,7 +7,7 @@ export const profile = {
   fullName: "Muhaimin Islam Utso",
   displayName: "UTSO",
   firstName: "Muhaimin",
-  identity: "Full-Stack Developer | AIUB CSE Student",
+  identity: "Full-Stack Developer",
   roleTitle: "Full-Stack Developer",
   location: "Dhaka, Bangladesh",
   phone: "+880 1834512776",
@@ -20,8 +20,8 @@ export const profile = {
   email: "muhaiminislamutso@gmail.com",
   objective:
     "Proactive and detail-oriented Web Developer with hands-on expertise in building production-grade web applications using Next.js, React, Node.js, TypeScript, and C#/.NET. Proven track record in designing type-safe RESTful APIs, relational database schemas, secure authentication systems, and automated payment gateways. Eager to leverage strong problem-solving abilities and modern software engineering practices to deliver high-performance, scalable solutions within an innovative tech team.",
-  bio: "Proactive Web Developer & AIUB CSE student building scalable full-stack web apps with Next.js, React, Node.js, TypeScript, and C#/.NET.",
-  longBio: `I'm Muhaimin Islam Utso, a Web Developer and Computer Science and Engineering student at the American International University-Bangladesh (AIUB) (2022 – Expected 2027). My journey into software development started with a fascination for how well-structured systems solve real-world problems.
+  bio: "Proactive Web Developer building scalable full-stack web apps with Next.js, React, Node.js, TypeScript, and C#/.NET.",
+  longBio: `I'm Muhaimin Islam Utso, a Full-Stack Web Developer focused on designing and building reliable software systems. My journey into software development started with a fascination for how well-structured systems solve real-world problems.
 
 I specialize in building production-grade web applications using Next.js (App Router), React, TypeScript, Node.js, Express.js, NestJS, and C# / ASP.NET Core (.NET). Across projects like SportSphere and MediCore, I've designed type-safe RESTful APIs, normalized relational database schemas with stored procedures and indexation, and JWT authentication workflows.
 

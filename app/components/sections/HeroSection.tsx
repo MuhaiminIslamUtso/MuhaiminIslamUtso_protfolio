@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Github, Linkedin, Facebook } from "@/app/components/common/Icons";
 import { profile } from "@/app/data/profile";
-import TerminalWindow from "@/app/components/common/TerminalWindow";
+import ParticleSkillsTerminal from "@/app/components/common/ParticleSkillsTerminal";
 import LiquidGlassButton from "@/app/components/common/LiquidGlassButton";
 
 const NAME_WORDS: { text: string; className?: string; startIndex: number }[] = [
@@ -196,18 +196,6 @@ export default function HeroSection() {
     };
   }, []);
 
-  const terminalLines = [
-    "$ whoami",
-    ">> Muhaimin Islam Utso (MU)",
-    "$ cat role.txt",
-    ">> Full-Stack Developer | AIUB CSE Student",
-    "$ ls ./stack/",
-    "  Next.js  React  TypeScript  Node.js",
-    "  NestJS  ASP.NET Core (C#)  SQL Server",
-    "$ git status",
-    ">> Building scalable, maintainable systems",
-  ];
-
   return (
     <section
       ref={heroRef}
@@ -359,23 +347,11 @@ export default function HeroSection() {
                 </LiquidGlassButton>
               </div>
             </div>
-
-            {/* University badge */}
-            <div className="flex items-center gap-2 pt-1">
-              <span className="font-mono text-xs text-[#AAB7A6] break-words">
-                <span className="text-[#F0EED9]">@</span> {profile.university}
-              </span>
-            </div>
           </div>
 
-          {/* Right / Mobile Stacked: Typing Terminal */}
+          {/* Right / Mobile Stacked: Particle Sand Skills Terminal */}
           <div ref={termRef} className="min-w-0">
-            <TerminalWindow
-              lines={terminalLines}
-              title="bash — mu@portfolio"
-              showCursor
-              animateTyping
-            />
+            <ParticleSkillsTerminal />
           </div>
         </div>
       </div>
