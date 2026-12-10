@@ -16,16 +16,16 @@
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Brand Design Tokens */
-  --color-background:           #091722;
+  --color-background: #091722;
   --color-background-secondary: #102330;
-  --color-surface:              #142A38;
-  --color-surface-hover:        #193445;
-  --color-primary:              #F0EED9;
-  --color-secondary:            #AAB7A6;
-  --color-accent:               #AAB7A6;
-  --color-muted:                #AAB7A6;
-  --color-border:               rgba(170, 183, 166, 0.20);
-  --color-success:              #AAB7A6;
+  --color-surface: #142A38;
+  --color-surface-hover: #193445;
+  --color-primary: #F0EED9;
+  --color-secondary: #AAB7A6;
+  --color-accent: #AAB7A6;
+  --color-muted: #AAB7A6;
+  --color-border: rgba(170, 183, 166, 0.20);
+  --color-success: #AAB7A6;
 }
 
 /* ─────────────────────────────────────────────────
@@ -74,13 +74,16 @@ body {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: #102330;
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(170, 183, 166, 0.30);
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #F0EED9;
 }
@@ -116,7 +119,7 @@ body {
 }
 
 .liquid-glass-nav {
-  background-color: color-mix(in srgb, var(--color-background) 96%, transparent);
+  background-color: color-mix(in srgb, var(--color-background) 60%, transparent);
   border: 1px solid rgba(170, 183, 166, 0.22);
   box-shadow:
     inset 0 1px 0 rgba(240, 238, 217, 0.16),
@@ -132,17 +135,15 @@ body {
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(
-    240px circle at var(--lg-x, 50%) var(--lg-y, 50%),
-    rgba(240, 238, 217, 0.11),
-    rgba(170, 183, 166, 0.04) 45%,
-    transparent 74%
-  );
+  background: radial-gradient(240px circle at var(--lg-x, 50%) var(--lg-y, 50%),
+      rgba(240, 238, 217, 0.11),
+      rgba(170, 183, 166, 0.04) 45%,
+      transparent 74%);
   transition: opacity 260ms ease;
   z-index: 0;
 }
 
-.liquid-glass > * {
+.liquid-glass>* {
   position: relative;
   z-index: 1;
 }
@@ -192,11 +193,9 @@ body {
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(
-    140px circle at var(--lg-x, 50%) var(--lg-y, 50%),
-    rgba(240, 238, 217, 0.18),
-    transparent 70%
-  );
+  background: radial-gradient(140px circle at var(--lg-x, 50%) var(--lg-y, 50%),
+      rgba(240, 238, 217, 0.18),
+      transparent 70%);
   transition: opacity 220ms ease;
 }
 
@@ -204,6 +203,7 @@ body {
   .liquid-btn:hover {
     transform: translateY(-1.5px);
   }
+
   .liquid-btn:hover::before {
     opacity: 1;
   }
@@ -213,15 +213,18 @@ body {
   transform: scale(0.975);
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none),
+(pointer: coarse) {
   :root {
     --lg-surface-backdrop: blur(10px) saturate(125%);
     --lg-card-backdrop: blur(10px) saturate(125%);
   }
+
   .liquid-glass::before,
   .liquid-btn::before {
     display: none;
   }
+
   .liquid-btn:active {
     border-color: rgba(240, 238, 217, 0.55);
     filter: brightness(1.06);
@@ -259,12 +262,10 @@ body {
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(
-    260px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
-    rgba(255, 255, 255, 0.12),
-    color-mix(in srgb, var(--color-primary) 5%, transparent) 42%,
-    transparent 72%
-  );
+  background: radial-gradient(260px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      rgba(255, 255, 255, 0.12),
+      color-mix(in srgb, var(--color-primary) 5%, transparent) 42%,
+      transparent 72%);
   transition: opacity 240ms ease;
   z-index: 0;
 }
@@ -278,18 +279,16 @@ body {
   width: 55%;
   height: 140%;
   pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 15%,
-    rgba(255, 255, 255, 0.14) 50%,
-    transparent 85%
-  );
+  background: linear-gradient(115deg,
+      transparent 15%,
+      rgba(255, 255, 255, 0.14) 50%,
+      transparent 85%);
   transform: translateX(-100%) skewX(-18deg);
   opacity: 0;
   z-index: 0;
 }
 
-.project-card-glass > * {
+.project-card-glass>* {
   position: relative;
   z-index: 1;
 }
@@ -319,9 +318,11 @@ body {
     opacity: 0;
     transform: translateX(-100%) skewX(-18deg);
   }
+
   20% {
     opacity: 1;
   }
+
   100% {
     opacity: 0;
     transform: translateX(340%) skewX(-18deg);
@@ -329,11 +330,14 @@ body {
 }
 
 /* Touch devices: show the same glass highlight on tap without cursor spotlight */
-@media (hover: none), (pointer: coarse) {
+@media (hover: none),
+(pointer: coarse) {
+
   .project-card-glass::before,
   .project-card-glass::after {
     display: none;
   }
+
   .project-card-glass:active {
     transform: scale(0.98);
     background: color-mix(in srgb, var(--color-surface) 74%, transparent);
@@ -366,6 +370,7 @@ article[id],
     opacity: 0;
     transform: scale(0.92);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -377,6 +382,7 @@ article[id],
     opacity: 0;
     transform: translate(-28px, -16px);
   }
+
   100% {
     opacity: 1;
     transform: translate(0, 0);
@@ -388,6 +394,7 @@ article[id],
     opacity: 0;
     transform: translate(0, -24px);
   }
+
   100% {
     opacity: 1;
     transform: translate(0, 0);
@@ -399,6 +406,7 @@ article[id],
     opacity: 0;
     transform: translate(22px, 20px) rotate(8deg);
   }
+
   100% {
     opacity: 1;
     transform: translate(0, 0) rotate(0deg);
@@ -411,6 +419,7 @@ article[id],
     transform: translateY(8px);
     letter-spacing: 0.32em;
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -421,9 +430,11 @@ article[id],
   0% {
     width: 0%;
   }
+
   45% {
     width: 62%;
   }
+
   100% {
     width: 100%;
   }
@@ -488,6 +499,7 @@ article[id],
    Reduced motion
 ───────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -495,9 +507,11 @@ article[id],
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
   html {
     scroll-behavior: auto;
   }
+
   .mu-loader-guides,
   .mu-loader-piece-m,
   .mu-loader-piece-pillar,
@@ -510,12 +524,22 @@ article[id],
     opacity: 1 !important;
     transform: none !important;
   }
+
   .project-card-glass::before,
   .project-card-glass::after {
     display: none !important;
   }
+
   .mu-loader-progress {
     width: 100% !important;
+  }
+
+  .hero-name-glyph {
+    opacity: 1 !important;
+  }
+
+  .hero-name-cursor {
+    display: none !important;
   }
 }
 
@@ -523,9 +547,17 @@ article[id],
    Terminal cursor blink
 ───────────────────────────────────────────────── */
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
 }
+
 .terminal-cursor {
   display: inline-block;
   width: 2px;
@@ -563,11 +595,13 @@ article[id],
    Print styles for CV / Resume
 ───────────────────────────────────────────────── */
 @media print {
+
   header,
   footer,
   .no-print {
     display: none !important;
   }
+
   body {
     background: #FFFFFF !important;
     color: #091722 !important;

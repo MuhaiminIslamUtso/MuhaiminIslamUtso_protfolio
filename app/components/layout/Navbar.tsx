@@ -46,9 +46,11 @@ export default function Navbar() {
     const el = itemRefs.current[activeItem.href];
     const container = navListRef.current;
     if (el && container) {
+      const elRect = el.getBoundingClientRect();
+      const containerRect = container.getBoundingClientRect();
       setIndicator({
-        left: el.offsetLeft,
-        width: el.offsetWidth,
+        left: elRect.left - containerRect.left,
+        width: elRect.width,
         ready: true,
       });
     }

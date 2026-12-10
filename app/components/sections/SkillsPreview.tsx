@@ -39,9 +39,9 @@ export default function SkillsPreview() {
               <h3 className="text-sm font-mono text-[#AAB7A6] uppercase tracking-wider mb-4">
                 {category.label}
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+              <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
                 {category.skills.map((skill) => (
-                  <SkillCard key={skill.name} {...skill} />
+                  <SkillCard key={skill.name} name={skill.name} />
                 ))}
               </div>
             </ScrollReveal>

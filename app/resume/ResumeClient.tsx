@@ -308,7 +308,7 @@ Skills: Next.js, React, Node.js, TypeScript, Express.js, NestJS, C# / ASP.NET Co
                           href={proj.repositoryUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-xs text-[#F0EED9] hover:underline no-print"
+                          className="min-h-[44px] inline-flex items-center gap-1 px-2 -mr-2 font-mono text-xs text-[#F0EED9] hover:underline no-print"
                         >
                           [GitHub]
                           <ExternalLink size={11} />

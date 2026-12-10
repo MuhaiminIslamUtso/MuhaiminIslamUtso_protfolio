@@ -63,12 +63,19 @@ export default function LoadingScreen() {
     };
   }, [runId, variant]);
 
+  useEffect(() => {
+    if (!shouldRender && typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("mu:loader-done"));
+    }
+  }, [shouldRender]);
+
   if (!shouldRender) {
     return null;
   }
 
   return (
     <div
+      data-mu-loading-screen="true"
       role="status"
       aria-live="polite"
       aria-label="Loading page"
@@ -152,13 +159,10 @@ export default function LoadingScreen() {
             </p>
           </div>
 
-          <div className="w-48 sm:w-56 mt-7 space-y-2">
+          <div className="w-48 sm:w-56 mt-7">
             <div className="h-[2px] w-full bg-[#AAB7A6]/20 overflow-hidden">
               <div className="h-full bg-[#F0EED9] mu-loader-progress" />
             </div>
-            <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#AAB7A6]/80 text-center">
-              MU · Portfolio
-            </p>
           </div>
         </div>
       ) : (
